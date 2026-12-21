@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소멸예정 포인트·쿠폰 체크리스트 (D-day 자동 계산) | 초니치</title>
+<meta name="description" content="보유 포인트·쿠폰·상품권의 금액과 소멸일을 넣으면 D-day를 자동으로 계산해 소멸일 순으로 정리합니다. 30일 내 소멸 예정 총액과 임박 항목을 한눈에. 입력 내용은 내 브라우저에만 저장됩니다.">
+<meta name="theme-color" content="#0a6e5f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="소멸예정 포인트·쿠폰 체크리스트 | 초니치">
+<meta property="og:description" content="포인트·쿠폰 만료일을 D-day로 자동 정리. 30일 내 소멸 예정 총액을 한눈에 확인하세요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="초니치">
+<meta property="og:url" content="https://ungku970925-bit.github.io/chonichi/point-checklist.html">
+<meta property="og:image" content="https://ungku970925-bit.github.io/chonichi/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="초니치 — 생활 속 작은 계산기와 체크리스트">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ungku970925-bit.github.io/chonichi/point-checklist.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AB%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#17201d;--muted:#55655f;--line:#d9e3de;--bg:#f2f6f4;--card:#fff;--brand:#0a6e5f;--brand-dark:#075247;--brand-soft:#e3f2ed;--ok:#166534;--ok-soft:#e6f5ea;--warn:#8a4b00;--warn-soft:#fff3dd;--danger:#b42318;--danger-soft:#fdeceb;--r:16px;--shadow:0 1px 2px rgba(15,40,33,.05),0 10px 28px rgba(15,40,33,.07)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}
+a{color:var(--brand-dark)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:14px 16px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--brand)}
+.crumb{font-size:13px;color:var(--muted);text-align:right}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+.hero{padding:4px 2px 12px}
+.kicker{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
+h1{margin:0 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.3;letter-spacing:-.02em}
+.lead{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.01em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.span2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#2b3a35;min-width:0}
+.field .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],input[type=text],input[type=date],select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #c3d2cc;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #7cc7b6;outline-offset:2px}
+.btn-primary{display:block;width:100%;min-height:50px;margin-top:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.btn-primary:active{transform:translateY(1px);background:var(--brand-dark)}
+.btn-ghost{display:inline-block;min-height:44px;padding:0 14px;border:1.5px solid #b9cdc6;border-radius:10px;background:#fff;color:var(--brand-dark);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-size:14px;font-weight:700}
+.notice{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:13px;font-weight:600}
+.summary{display:flex;flex-direction:column;gap:10px}
+.sum-label{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.sum-amount{margin:0;font-size:clamp(28px,9vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);line-height:1.15;font-variant-numeric:tabular-nums}
+.sum-sub{margin:0;font-size:13px;color:var(--muted)}
+.sum-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 0;padding:0;list-style:none}
+.sum-stats li{padding:8px 6px;border-radius:10px;background:#f4f8f6;text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+.sum-stats b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.today{margin:0;font-size:12.5px;color:var(--muted)}
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 10px}
+.list-head h2{margin:0;font-size:17px}
+.list-head span{font-size:12.5px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.item{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:0 1px 2px rgba(15,40,33,.04)}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kind{padding:2px 9px;border-radius:999px;background:#eef3f1;color:#394842;font-size:12px;font-weight:800}
+.dday{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.dday.calm{background:var(--ok-soft);color:var(--ok)}
+.dday.warn{background:var(--warn-soft);color:var(--warn)}
+.dday.hot{background:var(--danger);color:#fff}
+.dday.expired{background:#e6e9e8;color:#5b6964}
+.item-name{margin:8px 0 0;font-size:17px;line-height:1.35;letter-spacing:-.01em;overflow-wrap:anywhere}
+.item-amount{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.item-meta{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.item.hot{border-color:#e8a29c;background:#fff8f7}
+.item.warn{border-color:#ecd39f}
+.item.expired{background:#f6f7f7}
+.item.expired .item-amount{color:#6b7974;text-decoration:line-through}
+.item.done{background:#f6f8f7;border-color:#dde4e1}
+.item.done .item-name,.item.done .item-amount{color:#7c8984;text-decoration:line-through}
+.item.done .dday{background:#e6e9e8;color:#5b6964}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.chip-bell{background:var(--warn-soft);color:var(--warn)}
+.chip-done{background:#e6e9e8;color:#4b5a55}
+.item-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.done-toggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:14px;font-weight:700;color:#2b3a35;cursor:pointer}
+.done-toggle input{width:20px;height:20px;margin:0;accent-color:var(--brand)}
+.del-btn{min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#6b7974;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.del-btn.confirm{background:var(--danger-soft);color:var(--danger)}
+.empty{padding:24px 14px;border:1.5px dashed #bdd0c9;border-radius:14px;text-align:center;color:var(--muted);font-size:14px;background:#fbfdfc}
+.empty p{margin:0 0 12px}
+.box{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:16px;margin:0 0 14px}
+.box h2{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
+.basedate{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:800;vertical-align:middle}
+.box-p{margin:8px 0 0;font-size:13px;color:#3d4b46}
+.box-p:first-of-type{margin-top:0}
+.box-p strong{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;background:#eef3f1;color:#2b3a35;font-size:12px}
+.box-p.caution{padding:9px 11px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-weight:600}
+.box ol{margin:0;padding-left:20px;font-size:13.5px;color:#3d4b46}
+.box ol li{margin:0 0 5px}
+.sources ul{margin:0;padding-left:18px;font-size:13.5px;color:#3d4b46}
+.sources li{margin:0 0 6px}
+.sources a{word-break:break-all}
+.cta{border-radius:var(--r);padding:18px 16px;margin:0 0 14px;background:linear-gradient(135deg,#07483f,#0a6e5f);color:#fff;box-shadow:var(--shadow)}
+.cta-kicker{margin:0 0 4px;font-size:12.5px;font-weight:800;color:#b8e6da}
+.cta h2{margin:0 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.cta p{margin:0 0 10px;font-size:14px;color:#e3f4ef}
+.cta .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 12px}
+.price-now{font-size:22px;font-weight:800;color:#fff}
+.cta .price s{color:#c6ded8;font-size:14px}
+.price-note{padding:2px 8px;border-radius:999px;background:#fff;color:var(--brand-dark);font-size:12px;font-weight:800}
+.cta-btn{display:block;text-align:center;min-height:50px;line-height:50px;padding:0 16px;border-radius:12px;background:#fff;color:var(--brand-dark);font-weight:800;font-size:16px;text-decoration:none}
+.cta .cta-foot{margin:8px 0 0;font-size:12px;color:#c6ded8;text-align:center}
+.disclaimer{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#e9eeec;color:#3d4b46;font-size:12.5px;line-height:1.6}
+.disclaimer p{margin:0}
+.site-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:4px 2px}
+.site-foot a{font-weight:700}
+.noscript{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px;font-weight:700}
+@media (max-width:420px){.sum-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:340px){.grid2{grid-template-columns:1fr}}
+
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0;padding-top:2px}
+summary{cursor:pointer;font-weight:700;font-size:14px;line-height:1.5}
+details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">초니<b>치</b></a>
+  <span class="crumb">무료 웹툴 3호 · 포인트·쿠폰 체크리스트</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">D-day 자동 계산 · 브라우저에만 저장</p>
+    <h1>소멸예정 포인트·쿠폰 체크리스트</h1>
+    <p class="lead">브랜드·포인트명, 금액, 만료일만 넣으면 D-day를 자동으로 계산해 소멸일 순으로 정리합니다. 잊기 전에 한 번에 확인하세요.</p>
+  </section>
+
+  <noscript><p class="noscript">이 체크리스트는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <section class="card" aria-labelledby="add-title">
+    <h2 id="add-title">항목 추가</h2>
+    <form id="add-form" novalidate>
+      <div class="grid2">
+        <label class="field span2">항목명
+          <input id="f-name" type="text" maxlength="40" autocomplete="off" placeholder="예: 네이버페이 포인트">
+          <span class="hint">1~30자 · 브랜드나 포인트 이름</span>
+        </label>
+        <label class="field">종류
+          <select id="f-kind">
+            <option value="포인트" selected>포인트</option>
+            <option value="쿠폰">쿠폰</option>
+            <option value="상품권">상품권</option>
+          </select>
+        </label>
+        <label class="field">금액·잔액 (원)
+          <input id="f-amount" type="number" inputmode="numeric" min="0" max="100000000" step="1" placeholder="예: 5000">
+          <span class="hint">포인트는 1P = 1원으로 입력</span>
+        </label>
+        <label class="field">소멸일·유효기간 만료일
+          <input id="f-expiry" type="date">
+        </label>
+        <label class="field">알림 기준
+          <select id="f-alert">
+            <option value="30" selected>D-30 (한 달 전)</option>
+            <option value="7">D-7 (일주일 전)</option>
+          </select>
+        </label>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="btn-primary" id="add-btn">체크리스트에 추가하기</button>
+      <p id="storage-warn" class="notice" hidden>이 브라우저에서는 자동 저장(localStorage)을 사용할 수 없어요. 창을 닫으면 입력 내용이 사라집니다.</p>
+    </form>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </section>
+
+  <section class="card summary" aria-labelledby="sum-title">
+    <p class="sum-label" id="sum-title">30일 내 소멸 예정 총액</p>
+    <p class="sum-amount" id="sum-amount">0원</p>
+    <p class="sum-sub">오늘부터 30일 안에 소멸하는, 사용 완료하지 않은 항목의 금액 합계예요.</p>
+    <ul class="sum-stats">
+      <li><b id="stat-total">0</b>전체 항목</li>
+      <li><b id="stat-30">0</b>30일 내 소멸</li>
+      <li><b id="stat-alert">0</b>알림 대상</li>
+      <li><b id="stat-expired">0</b>만료됨</li>
+    </ul>
+    <p class="today" id="today-line">오늘 날짜 2026-12-21 (월)</p>
+  </section>
+
+  <div class="list-head">
+    <h2>소멸일 빠른 순</h2>
+    <span>사용 완료·만료 항목은 아래로</span>
+  </div>
+  <section aria-label="체크리스트 항목">
+    <div id="empty" class="empty" hidden>
+      <p>아직 등록한 항목이 없어요.<br>위에서 첫 포인트나 쿠폰을 추가해 보세요.</p>
+      <button type="button" class="btn-ghost" id="sample-btn">예시로 채워 보기</button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title" style="margin-top:16px">
+    <p class="cta-kicker">유료 템플릿 B · 알바머니 통합 관리</p>
+    <h2 id="cta-title">포인트·쿠폰 만료일, 엑셀에서 급여·근무시간과 함께 관리하세요</h2>
+    <p>근무시간·월급·주휴수당·포인트·쿠폰·경품 응모까지 8개 탭으로 정리하는 엑셀 템플릿입니다. 만료 D-day가 자동으로 표시됩니다.</p>
+    <p class="price"><span class="price-now">베타가 7,900원</span> <s>정가 14,900원</s> <span class="price-note">초반 20명 한정</span></p>
+    <!-- AUTO-CTA:cta-template-b:start -->
+    <a class="cta-btn" id="cta-template-b" href="index.html#template-b" data-cta="template-b">템플릿 B 구성·가격 보기</a>
+    <p class="cta-foot">지금은 구성 안내로 이동하며, 리틀리 등록 후 구매 페이지가 연결됩니다.</p>
+    <!-- AUTO-CTA:cta-template-b:end -->
+  </section>
+
+  <section class="box" aria-labelledby="tips-title">
+    <h2 id="tips-title">포인트 소멸시효, 이건 알아 두세요</h2>
+    <ol>
+      <li>적립식 포인트는 상법상 상사채권 소멸시효 <strong>5년을 준용하는 것이 일반적 안내</strong>입니다(공정위 자료). 실제 소멸 기준과 기한은 각 서비스의 약관이 우선합니다.</li>
+      <li>소멸 전 사전 고지가 충분하지 않아 분쟁이 된 사례가 한국소비자원에 접수되고 있습니다. 앱의 '소멸 예정 내역'과 약관을 함께 확인해 두세요.</li>
+      <li>포인트·쿠폰마다 만료일이 다르므로, 이 체크리스트에 적어 두고 <strong>알림 기준(D-30 또는 D-7)</strong>을 정해 두면 기준 안에 들어온 항목에 '알림 대상' 표시가 붙습니다. 상태는 D-7 이하 <strong>긴급</strong>, D-30 이하 <strong>임박</strong>, 그 이후는 <strong>여유</strong>로 구분합니다.</li>
+    </ol>
+    <p class="box-p caution">소멸 여부와 기한은 각 업체가 최종 판단합니다. 법적 권리 주장의 근거로 사용할 수 없습니다.</p>
+  </section>
+
+  <section class="box sources" aria-labelledby="src-title">
+    <h2 id="src-title">출처 <span class="basedate">기준일 2026-12-21</span></h2>
+    <ul>
+      <li>적립식 포인트 소멸시효 관련 공정거래위원회 자료 — <a href="https://www.ftc.go.kr/www/downloadBbsFile.do?atchmnflNo=48053" target="_blank" rel="noopener noreferrer">ftc.go.kr 자료</a></li>
+      <li>소비자 분쟁 사례 안내 — <a href="https://www.kca.go.kr" target="_blank" rel="noopener noreferrer">한국소비자원</a></li>
+    </ul>
+    <p class="box-p">업체별 포인트·쿠폰 약관이 우선합니다. D-day는 이 기기의 오늘 날짜를 기준으로 계산합니다.</p>
+  </section>
+
+  <section class="box faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <details>
+      <summary>D-day는 어떤 날짜를 기준으로 계산되나요?</summary>
+      <p>기기의 오늘 날짜를 기준으로 소멸일까지 남은 일수를 계산합니다. 소멸일 당일은 D-DAY, 지난 날짜는 D+n(만료됨)으로 표시됩니다.</p>
+    </details>
+    <details>
+      <summary>입력한 내용은 어디에 저장되나요?</summary>
+      <p>사용 중인 브라우저의 localStorage에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 저장 공간을 지우면 함께 삭제됩니다.</p>
+    </details>
+    <details>
+      <summary>30일 내 소멸 예정 총액은 어떻게 계산하나요?</summary>
+      <p>오늘부터 30일 안에 소멸하는 항목 중 사용 완료하지 않은 것의 금액을 합산합니다. 알림 기준(D-30 또는 D-7)을 정하면 기준 안에 들어온 항목에 알림 대상 표시가 붙습니다.</p>
+    </details>
+  </section>
+
+  <section class="disclaimer" aria-label="면책 안내">
+    <p>본 계산 결과는 참고용이며 법적·세무 자문이 아닙니다. 입력하신 값과 화면에 표시된 가정 조건, 기준일(2026-12-21)에 따른 정리로, 실제 소멸 여부·금액은 각 업체의 약관과 정책에 따라 달라질 수 있습니다. 정확한 판단은 해당 서비스 고객센터 또는 전문가에게 확인하세요. 입력값은 서버로 전송되지 않으며, 이 브라우저(localStorage)에만 저장됩니다. 브라우저 저장 데이터를 지우면 입력 내용도 사라집니다.</p>
+  </section>
+
+  <footer class="site-foot">
+    <a href="index.html">← 초니치 도구 목록</a>
+    <span>기준일 2026-12-21</span>
+  </footer>
+</main>
+
+<script id="logic">
+/* ===== 규칙 상수 =====
+   기준 변경 시 이 객체만 고치면 됩니다. */
+var CONFIG = Object.freeze({
+  baseDate: '2026-12-21',
+  storageKey: 'chonichi_point_checklist_v1',
+  kinds: ['포인트', '쿠폰', '상품권'],
+  alertOptions: [30, 7],
+  nameMax: 30,
+  amountMin: 0, amountMax: 100000000,
+  sumWindowDays: 30,   // "30일 내 소멸 예정 총액" 기준
+  urgentDays: 7,       // D-7 이하 = 긴급(빨강)
+  cautionDays: 30,     // D-30 이하 = 임박(주황)
+  dayMs: 86400000
+});
+
+var KIND_LABEL = { '포인트': '포인트', '쿠폰': '쿠폰', '상품권': '상품권' };
+var URGENCY_LABEL = { expired: '만료됨', hot: '긴급', warn: '임박', calm: '여유', none: '' };
+
+function isBlank(v) {
+  return v === '' || v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
+}
+
+function parseNumber(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  if (isBlank(v)) return NaN;
+  var s = String(v).replace(/,/g, '').trim();
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+  return Number(s);
+}
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+/* 'YYYY-MM-DD' → 1970-01-01부터의 일 수(UTC 달력 기준 정수). 잘못된 날짜면 null.
+   2026-02-30처럼 존재하지 않는 날짜는 UTC 변환 왕복으로 걸러 냅니다. */
+function ymdToDayNum(s) {
+  if (typeof s !== 'string') return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  if (!m) return null;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  var dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return Math.round(dt.getTime() / CONFIG.dayMs);
+}
+
+function dayNumToYmd(n) {
+  var dt = new Date(n * CONFIG.dayMs);
+  return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+}
+
+/* 기기의 오늘 날짜를 '일 수'로 변환 (로컬 달력 날짜) */
+function todayDayNum(now) {
+  now = now || new Date();
+  var dt = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  return Math.round(dt.getTime() / CONFIG.dayMs);
+}
+
+/* D-day = ceil((소멸일 − 오늘) ÷ 86,400,000ms)
+   두 값 모두 달력 날짜의 자정 기준이라 정확히 소멸일 − 오늘(일)과 같습니다. */
+function ddayFrom(expiry, todayNum) {
+  var t = ymdToDayNum(expiry);
+  if (t === null) return null;
+  return t - todayNum;
+}
+
+function ddayText(d) {
+  if (d === null) return '';
+  if (d > 0) return 'D-' + d;
+  if (d === 0) return 'D-DAY';
+  return 'D+' + (-d);
+}
+
+function urgencyOf(d) {
+  if (d === null) return 'none';
+  if (d < 0) return 'expired';
+  if (d <= CONFIG.urgentDays) return 'hot';
+  if (d <= CONFIG.cautionDays) return 'warn';
+  return 'calm';
+}
+
+/* 입력 검증 → {ok, errors, value} */
+function validateItem(raw, lenient) {
+  var errors = [];
+  var out = {};
+  var name = typeof raw.name === 'string' ? raw.name.trim() : '';
+  if (name.length < 1) errors.push('항목명을 입력해 주세요.');
+  else if (name.length > CONFIG.nameMax) errors.push('항목명은 1~30자로 입력해 주세요.');
+  else out.name = name;
+
+  out.kind = CONFIG.kinds.indexOf(raw.kind) >= 0 ? raw.kind : '포인트';
+
+  var amount = parseNumber(raw.amount);
+  if (!isFinite(amount)) errors.push('금액·잔액을 숫자로 입력해 주세요. (0원도 입력 가능)');
+  else if (amount < CONFIG.amountMin || amount > CONFIG.amountMax) errors.push('금액·잔액은 0 ~ 100,000,000원 사이로 입력해 주세요.');
+  else out.amount = Math.round(amount);
+
+  if (isBlank(raw.expiry)) errors.push('소멸일을 입력해 주세요.');
+  else if (ymdToDayNum(raw.expiry) === null) errors.push('소멸일을 올바른 날짜로 입력해 주세요. (예: 2026-12-31)');
+  else out.expiry = String(raw.expiry).trim();
+
+  var alert = Number(raw.alert);
+  out.alert = CONFIG.alertOptions.indexOf(alert) >= 0 ? alert : 30;
+
+  return { ok: errors.length === 0, errors: errors, value: out };
+}
+
+/* 합계·건수 요약 */
+function summarize(items, todayNum) {
+  var out = { total: items.length, within30Count: 0, within30Amount: 0, expiredCount: 0, doneCount: 0, alertCount: 0 };
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    var d = ddayFrom(it.expiry, todayNum);
+    if (it.done) { out.doneCount++; continue; }
+    if (d === null) continue;
+    if (d < 0) { out.expiredCount++; continue; }
+    if (d <= CONFIG.sumWindowDays) { out.within30Count++; out.within30Amount += (Number(it.amount) || 0); }
+    if (d <= (Number(it.alert) || 30)) out.alertCount++;
+  }
+  return out;
+}
+
+/* 정렬: ① 사용 중 & 오늘 이후 소멸(D-day 오름차순) ② 만료됨(최근 만료가 위) ③ 사용 완료 */
+function sortItems(items, todayNum) {
+  return items.slice().sort(function (x, y) {
+    var dx = ddayFrom(x.expiry, todayNum), dy = ddayFrom(y.expiry, todayNum);
+    function group(it, d) { return it.done ? 2 : (d < 0 ? 1 : 0); }
+    var gx = group(x, dx), gy = group(y, dy);
+    if (gx !== gy) return gx - gy;
+    if (gx === 1) return dy - dx;                       // 만료: 최근 만료가 위
+    if (dx !== dy) return dx - dy;                      // 소멸일 빠른 순
+    return (x.createdAt || 0) - (y.createdAt || 0);
+  });
+}
+
+/* 예시 데이터: 오늘 기준 상대 날짜
+   (오늘이 2026-12-21이면 5,000P · 2026-12-31 → D-10 이 됩니다) */
+function makeSampleItems(todayNum) {
+  return [
+    { id: 'sample-1', name: '네이버페이 포인트', kind: '포인트', amount: 5000, expiry: dayNumToYmd(todayNum + 10), alert: 30, done: false, createdAt: 1 },
+    { id: 'sample-2', name: '배달의민족 3,000원 할인쿠폰', kind: '쿠폰', amount: 3000, expiry: dayNumToYmd(todayNum + 3), alert: 7, done: false, createdAt: 2 },
+    { id: 'sample-3', name: 'CJ ONE 포인트', kind: '포인트', amount: 1200, expiry: dayNumToYmd(todayNum + 45), alert: 30, done: false, createdAt: 3 }
+  ];
+}
+</script>
+
+<script id="ui">
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function fmtWon(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var items = [];
+  var pendingDeleteId = null;
+  var pendingDeleteTimer = null;
+  var storageOk = true;
+
+  function newId() { return 'it-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36); }
+
+  function isValidStored(it) {
+    return it && typeof it === 'object' && typeof it.id === 'string' && typeof it.name === 'string' &&
+      CONFIG.kinds.indexOf(it.kind) >= 0 && isFinite(Number(it.amount)) && ymdToDayNum(it.expiry) !== null &&
+      (Number(it.alert) === 30 || Number(it.alert) === 7);
+  }
+
+  function loadItems() {
+    try {
+      var raw = window.localStorage.getItem(CONFIG.storageKey);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(isValidStored).map(function (it) {
+        return { id: it.id, name: String(it.name).slice(0, 60), kind: it.kind, amount: Number(it.amount), expiry: it.expiry, alert: Number(it.alert), done: !!it.done, createdAt: Number(it.createdAt) || 0 };
+      });
+    } catch (e) {
+      storageOk = false;
+      return [];
+    }
+  }
+
+  function saveItems() {
+    try {
+      window.localStorage.setItem(CONFIG.storageKey, JSON.stringify(items));
+    } catch (e) {
+      storageOk = false;
+      $('storage-warn').hidden = false;
+    }
+  }
+
+  function weekdayOf(expiry) {
+    var n = ymdToDayNum(expiry);
+    if (n === null) return '';
+    return WEEKDAYS[new Date(n * CONFIG.dayMs).getUTCDay()];
+  }
+
+  function formatYmdKorean(expiry) {
+    var p = String(expiry).split('-');
+    return p[0] + '.' + p[1] + '.' + p[2];
+  }
+
+  function announce(msg) { $('live').textContent = msg; }
+
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function buildCard(it, todayNum) {
+    var d = ddayFrom(it.expiry, todayNum);
+    var u = it.done ? 'done' : urgencyOf(d);
+
+    var li = el('li', 'item ' + (it.done ? 'done' : urgencyOf(d)));
+    li.setAttribute('data-id', it.id);
+
+    var top = el('div', 'item-top');
+    top.appendChild(el('span', 'kind', it.kind));
+    top.appendChild(el('span', 'dday ' + (it.done ? 'expired' : urgencyOf(d)), it.done ? '사용 완료' : ddayText(d)));
+    li.appendChild(top);
+
+    li.appendChild(el('h3', 'item-name', it.name));
+    li.appendChild(el('p', 'item-amount', fmtWon(it.amount)));
+    li.appendChild(el('p', 'item-meta', formatYmdKorean(it.expiry) + ' (' + weekdayOf(it.expiry) + ') 소멸 · ' + URGENCY_LABEL[urgencyOf(d)]));
+
+    var chips = el('ul', 'chips');
+    if (!it.done && d !== null && d >= 0 && d <= it.alert) {
+      chips.appendChild(el('li', 'chip-bell', '알림 대상 · 기준 D-' + it.alert));
+    }
+    if (it.done) chips.appendChild(el('li', 'chip-done', '사용 완료'));
+    if (chips.childNodes.length) li.appendChild(chips);
+
+    var actions = el('div', 'item-actions');
+    var doneLabel = el('label', 'done-toggle');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!it.done;
+    cb.setAttribute('aria-label', it.name + ' 사용 완료 표시');
+    cb.addEventListener('change', function () {
+      it.done = cb.checked;
+      saveItems();
+      render();
+      announce(it.done ? it.name + ' 사용 완료로 표시했어요.' : it.name + ' 사용 완료를 해제했어요.');
+    });
+    doneLabel.appendChild(cb);
+    doneLabel.appendChild(document.createTextNode('사용 완료'));
+    actions.appendChild(doneLabel);
+
+    var del = el('button', 'del-btn' + (pendingDeleteId === it.id ? ' confirm' : ''), pendingDeleteId === it.id ? '삭제 확인' : '삭제');
+    del.type = 'button';
+    del.setAttribute('aria-label', it.name + ' 삭제');
+    del.addEventListener('click', function () {
+      if (pendingDeleteId === it.id) {
+        var removedName = it.name;
+        items = items.filter(function (x) { return x.id !== it.id; });
+        pendingDeleteId = null;
+        saveItems();
+        render();
+        announce(removedName + ' 항목을 삭제했어요.');
+      } else {
+        pendingDeleteId = it.id;
+        render();
+        if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(function () { pendingDeleteId = null; render(); }, 3000);
+      }
+    });
+    actions.appendChild(del);
+    li.appendChild(actions);
+
+    return li;
+  }
+
+  function render() {
+    var now = new Date();
+    var todayNum = todayDayNum(now);
+
+    // 오늘 날짜 표시
+    $('today-line').textContent = '오늘 날짜 ' + dayNumToYmd(todayNum) + ' (' + WEEKDAYS[now.getDay()] + ') 기준 · 기기 날짜가 바뀌면 새로고침하세요';
+
+    // 요약
+    var s = summarize(items, todayNum);
+    $('sum-amount').textContent = fmtWon(s.within30Amount);
+    $('stat-total').textContent = String(s.total);
+    $('stat-30').textContent = String(s.within30Count);
+    $('stat-alert').textContent = String(s.alertCount);
+    $('stat-expired').textContent = String(s.expiredCount);
+
+    // 목록
+    var listEl = $('list');
+    listEl.textContent = '';
+    var sorted = sortItems(items, todayNum);
+    sorted.forEach(function (it) { listEl.appendChild(buildCard(it, todayNum)); });
+    $('empty').hidden = sorted.length > 0;
+  }
+
+  $('add-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = { name: $('f-name').value, kind: $('f-kind').value, amount: $('f-amount').value, expiry: $('f-expiry').value, alert: $('f-alert').value };
+    var v = validateItem(raw);
+    var errBox = $('form-error');
+    if (!v.ok) {
+      errBox.hidden = false;
+      errBox.textContent = v.errors[0];
+      return;
+    }
+    errBox.hidden = true;
+    var it = { id: newId(), name: v.value.name, kind: v.value.kind, amount: v.value.amount, expiry: v.value.expiry, alert: v.value.alert, done: false, createdAt: Date.now() };
+    items.push(it);
+    saveItems();
+    $('f-name').value = '';
+    $('f-amount').value = '';
+    $('f-expiry').value = '';
+    render();
+    var d = ddayFrom(it.expiry, todayDayNum(new Date()));
+    announce(it.name + ' 추가 완료. ' + ddayText(d) + ' (' + URGENCY_LABEL[urgencyOf(d)] + ')');
+    $('f-name').focus();
+  });
+
+  $('sample-btn').addEventListener('click', function () {
+    var todayNum = todayDayNum(new Date());
+    makeSampleItems(todayNum).forEach(function (it) { items.push(it); });
+    saveItems();
+    render();
+    announce('예시 항목 3개를 추가했어요.');
+  });
+
+  items = loadItems();
+  if (!storageOk) $('storage-warn').hidden = false;
+  render();
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"소멸예정 포인트·쿠폰 체크리스트","url":"https://ungku970925-bit.github.io/chonichi/point-checklist.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"초니치"},"description":"보유 포인트·쿠폰·상품권의 금액과 소멸일을 넣으면 D-day를 자동 계산해 소멸일 순으로 정리하는 무료 체크리스트입니다. 입력 내용은 브라우저에만 저장됩니다."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"D-day는 어떤 날짜를 기준으로 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"기기의 오늘 날짜를 기준으로 소멸일까지 남은 일수를 계산합니다. 소멸일 당일은 D-DAY, 지난 날짜는 D+n(만료됨)으로 표시됩니다."}},{"@type":"Question","name":"입력한 내용은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"사용 중인 브라우저의 localStorage에만 저장됩니다. 서버로 전송되지 않으며, 브라우저 저장 공간을 지우면 함께 삭제됩니다."}},{"@type":"Question","name":"30일 내 소멸 예정 총액은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"오늘부터 30일 안에 소멸하는 항목 중 사용 완료하지 않은 것의 금액을 합산합니다. 알림 기준(D-30 또는 D-7)을 정하면 기준 안에 들어온 항목에 알림 대상 표시가 붙습니다."}}]}
+</script>
+</body>
+</html>

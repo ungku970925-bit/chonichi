@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경품·체험단 제세공과금 계산기 (2026 기타소득 22%·대회 상금 4.4%) | 초니치</title>
+<meta name="description" content="경품·이벤트 당첨, 공모전·대회 상금, 체험단 원고료의 제세공과금을 소득세법 원문 기준으로 계산합니다. 일반 추첨 경품은 건별 기타소득금액 5만 원 초과 시 22%, 다수가 순위 경쟁하는 대회 입상 상금은 필요경비 80% 의제로 실효 4.4%, 체험단 원고료는 60% 의제로 8.8%입니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0a6e5f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="경품·체험단 제세공과금 계산기 (2026 기타소득 22%·대회 상금 4.4%) | 초니치">
+<meta property="og:description" content="일반 추첨 경품 22%, 공모전·대회 상금 4.4%(필요경비 80%), 체험단 원고료 8.8%(필요경비 60%). 건별 기타소득금액 5만 원 과세최저한까지 판정합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="초니치">
+<meta property="og:url" content="https://ungku970925-bit.github.io/chonichi/prize-tax-guide.html">
+<meta property="og:image" content="https://ungku970925-bit.github.io/chonichi/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="초니치 — 생활 속 작은 계산기와 체크리스트">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ungku970925-bit.github.io/chonichi/prize-tax-guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#17201d;--muted:#55655f;--line:#d9e3de;--bg:#f2f6f4;--card:#fff;--brand:#0a6e5f;--brand-dark:#075247;--brand-soft:#e3f2ed;--ok:#166534;--ok-soft:#e6f5ea;--warn:#8a4b00;--warn-soft:#fff3dd;--danger:#b42318;--danger-soft:#fdeceb;--r:16px;--shadow:0 1px 2px rgba(15,40,33,.05),0 10px 28px rgba(15,40,33,.07)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}
+a{color:var(--brand-dark)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:14px 16px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--brand)}
+.crumb{font-size:13px;color:var(--muted);text-align:right}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+.hero{padding:4px 2px 12px}
+.kicker{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
+h1{margin:0 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.3;letter-spacing:-.02em}
+.lead{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.span2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#2b3a35;min-width:0}
+.field .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=number],input[type=text],input[type=date],select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #c3d2cc;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7cc7b6;outline-offset:2px}
+.type-hint{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-size:14px;font-weight:700}
+.card-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.link-btn{border:0;background:none;padding:8px 4px;min-height:44px;color:var(--brand-dark);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+.result{padding-top:18px}
+.diff{text-align:center;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.diff-label{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.diff-num{margin:0;font-size:clamp(18px,5vw,24px);font-weight:700;line-height:1.35}
+.diff-num strong{display:block;font-size:clamp(28px,9vw,42px);font-weight:800;color:var(--brand-dark);letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.diff-num strong.free{color:var(--ok)}
+.diff-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:800}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.pay{background:var(--warn-soft);color:var(--warn)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+table.cmp caption{text-align:left;font-size:14px;font-weight:800;margin:2px 0 6px;color:#2b3a35}
+table.cmp th,table.cmp td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.cmp th[scope=row]{text-align:left;font-weight:600;color:#36443f}
+table.cmp td{font-weight:700}
+table.cmp tr.em th,table.cmp tr.em td{font-weight:800;color:var(--brand-dark);font-size:15px;border-bottom:1.5px solid #b9c9c3}
+table.cmp tr.sub th,table.cmp tr.sub td{color:var(--muted);font-weight:600}
+table.cmp thead th{font-size:12.5px;color:var(--muted);font-weight:700;border-bottom:1.5px solid #b9c9c3}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.chips li{padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:700}
+.box{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:16px;margin:0 0 14px}
+.box h2{margin:0 0 10px;font-size:16px;letter-spacing:-.01em}
+.box h3{margin:14px 0 4px;font-size:14.5px;letter-spacing:-.01em}
+.box h3:first-of-type{margin-top:4px}
+.basedate{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:800;vertical-align:middle}
+.kv{margin:0 0 10px;display:grid;grid-template-columns:1fr;gap:0}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eef2f0;font-size:14px}
+.kv dt{color:var(--muted);flex:none}
+.kv dd{margin:0;font-weight:700;text-align:right}
+.box-p{margin:8px 0 0;font-size:13px;color:#3d4b46}
+.box-p strong{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;background:#eef3f1;color:#2b3a35;font-size:12px}
+.box-p.caution{padding:9px 11px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-weight:600}
+.rule-box{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 0;background:#fafcfb}
+.rule-box p{margin:0;font-size:13px;color:#3d4b46;line-height:1.6}
+.rule-box .tag{display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.chk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px}
+.chk-count{font-size:13px;font-weight:800;color:var(--brand-dark);padding:2px 10px;border-radius:999px;background:var(--brand-soft);white-space:nowrap}
+.chk-list{list-style:none;margin:0;padding:0}
+.chk-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef2f0;font-size:13.5px;color:#2b3a35;line-height:1.55}
+.chk-list li:last-child{border-bottom:0}
+.chk-list input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+.chk-list label{cursor:pointer}
+.faq details{border-top:1px solid var(--line);padding:10px 0}
+.faq details:first-of-type{border-top:0;padding-top:2px}
+.faq summary{cursor:pointer;font-weight:700;font-size:14px;line-height:1.5}
+.faq details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
+.sources ul{margin:0;padding-left:18px;font-size:13.5px;color:#3d4b46}
+.sources li{margin:0 0 6px}
+.sources a{word-break:break-all}
+.cta{border-radius:var(--r);padding:18px 16px;margin:0 0 14px;background:linear-gradient(135deg,#07483f,#0a6e5f);color:#fff;box-shadow:var(--shadow)}
+.cta-kicker{margin:0 0 4px;font-size:12.5px;font-weight:800;color:#b8e6da}
+.cta h2{margin:0 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.cta p{margin:0 0 10px;font-size:14px;color:#e3f4ef}
+.cta .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 12px}
+.price-now{font-size:22px;font-weight:800;color:#fff}
+.cta .price s{color:#c6ded8;font-size:14px}
+.price-note{padding:2px 8px;border-radius:999px;background:#fff;color:var(--brand-dark);font-size:12px;font-weight:800}
+.cta-btn{display:block;text-align:center;min-height:50px;line-height:50px;padding:0 16px;border-radius:12px;background:#fff;color:var(--brand-dark);font-weight:800;font-size:16px;text-decoration:none}
+.cta-btn:active{transform:translateY(1px)}
+.cta .cta-foot{margin:8px 0 0;font-size:12px;color:#c6ded8;text-align:center}
+.disclaimer{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#e9eeec;color:#3d4b46;font-size:12.5px;line-height:1.6}
+.disclaimer p{margin:0}
+.site-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:4px 2px}
+.site-foot a{font-weight:700}
+.noscript{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px;font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:360px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">초니<b>치</b></a>
+  <span class="crumb">무료 웹툴 4호 · 경품·체험단 제세공과금</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">2026 기타소득 기준 · 소득세법 원문 대조 완료</p>
+    <h1>경품·체험단 제세공과금,<br>얼마가 빠질까?</h1>
+    <p class="lead">일반 이벤트·추첨 경품, 공모전·대회 입상 상금, 체험단 원고료를 구분해 기타소득금액과 원천징수세액(소득세 20% + 지방소득세)을 계산합니다. 건별 기타소득금액 5만 원 과세최저한도 함께 판정해요.</p>
+  </section>
+
+  <noscript><p class="noscript">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <section class="card" aria-labelledby="input-title">
+    <h2 id="input-title" class="sr-only">계산 조건 입력</h2>
+    <div class="grid2">
+      <label class="field span2">받은 것의 유형
+        <select id="ptype">
+          <option value="prize" selected>① 일반 이벤트·추첨 경품 (의제 필요경비 없음 → 통상 22%)</option>
+          <option value="contest">② 공모전·대회 입상 상금·부상 (필요경비 80% → 실효 4.4%)</option>
+          <option value="experience">③ 체험단 원고료·일시 인적용역 (필요경비 60% → 실효 8.8%)</option>
+        </select>
+        <span id="type-hint" class="type-hint">복권·경품권·그 밖의 추첨권에 당첨되어 받는 금품(소득세법 제21조 제1항 제2호). 의제 필요경비가 없어 받은 금액 전액이 기타소득금액이에요. 건별 5만 원을 넘으면 22%를 원천징수합니다.</span>
+      </label>
+      <label class="field span2">받은 금액 (원)
+        <input id="amount" type="number" inputmode="numeric" value="1000000" min="1" max="1000000000" step="10000">
+        <span class="hint">현금이면 받은 금액, 현물 경품·협찬 물품이면 받은 날의 시가(판매가액)를 넣으세요. 건별로 계산합니다.</span>
+      </label>
+    </div>
+
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <div class="card-foot"><button type="button" id="reset" class="link-btn">기본값으로 되돌리기</button></div>
+  </section>
+
+  <section class="card result" id="result" aria-live="polite" aria-atomic="true">
+    <div class="diff">
+      <p class="diff-label" id="verdict-label">원천징수세액 합계 (지급처가 뗌)</p>
+      <p class="diff-num"><span class="badge pay" id="verdict-badge">과세</span><strong id="tax-total">220,000원</strong></p>
+      <p class="diff-note" id="tax-note">받은 금액 1,000,000원에서 필요경비 0원을 빼면 기타소득금액 1,000,000원으로 과세최저한(건별 5만 원)을 넘어요. 소득세 20% + 지방소득세 2% = 220,000원이 원천징수되는 것으로 계산돼요.</p>
+    </div>
+
+    <table class="cmp">
+      <caption>계산 내역</caption>
+      <tbody>
+        <tr><th scope="row">받은 금액 (현금 또는 현물 시가)</th><td id="r-amount">1,000,000원</td></tr>
+        <tr><th scope="row">− 필요경비 (의제 0%)</th><td id="r-expense">0원</td></tr>
+        <tr class="sub"><th scope="row">= 기타소득금액</th><td id="r-income">1,000,000원</td></tr>
+        <tr><th scope="row">과세최저한 (건별 기타소득금액 5만 원 이하 비과세)</th><td id="r-threshold">초과 → 과세</td></tr>
+        <tr><th scope="row">소득세 (기타소득금액 × 20%)</th><td id="r-income-tax">200,000원</td></tr>
+        <tr><th scope="row">+ 지방소득세 (소득세 × 10%)</th><td id="r-local-tax">20,000원</td></tr>
+        <tr class="em"><th scope="row">원천징수세액 합계</th><td id="r-total">220,000원</td></tr>
+        <tr><th scope="row">실수령 예상 (받은 금액 − 원천징수세액)</th><td id="r-net">780,000원</td></tr>
+        <tr><th scope="row">실효세율 (원천징수세액 ÷ 받은 금액)</th><td id="r-eff">22%</td></tr>
+      </tbody>
+    </table>
+
+    <ul class="chips" aria-label="계산 가정 요약">
+      <li>소득세율 20% (제129조)</li>
+      <li>지방소득세 = 소득세 × 10%</li>
+      <li>과세최저한: 건별 기타소득금액 5만 원</li>
+      <li>원 미만 절사</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="cmp-title">
+    <h2 id="cmp-title" style="margin:0 0 4px;font-size:16px">같은 100만 원, 유형별 비교</h2>
+    <p class="box-p" style="margin-top:0">받은 금액이 1,000,000원일 때 유형별 계산 결과입니다.</p>
+    <table class="cmp">
+      <thead><tr><th scope="col">유형</th><th scope="col">필요경비</th><th scope="col">기타소득금액</th><th scope="col">원천징수</th><th scope="col">실효세율</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">일반 이벤트·추첨 경품</th><td>0%</td><td>1,000,000원</td><td>220,000원</td><td>22%</td></tr>
+        <tr><th scope="row">공모전·대회 입상 상금·부상</th><td>80%</td><td>200,000원</td><td>44,000원</td><td>4.4%</td></tr>
+        <tr><th scope="row">체험단 원고료·일시 인적용역</th><td>60%</td><td>400,000원</td><td>88,000원</td><td>8.8%</td></tr>
+      </tbody>
+    </table>
+    <p class="box-p">과세최저한(건별 기타소득금액 5만 원 이하) 때문에 세금이 0원이 되는 지급액 기준은 유형별로 다릅니다. 일반 경품은 50,000원, 대회 상금은 250,000원, 체험단 원고료는 125,000원까지입니다.</p>
+  </section>
+
+  <section class="box" aria-labelledby="rule-title">
+    <h2 id="rule-title">유형별 기준 — 무엇이 80%인가 <span class="basedate">법령 기준일 2026-12-21</span></h2>
+
+    <div class="rule-box">
+      <span class="tag">① 일반 이벤트·추첨 경품 · 통상 22%</span>
+      <p>복권, 경품권, 그 밖의 추첨권에 당첨되어 받는 금품(소득세법 제21조 제1항 제2호)이나 80% 필요경비 대상이 아닌 상금(같은 항 제1호)은 의제 필요경비가 없습니다. 받은 금액(현물은 시가) 전액이 기타소득금액이 되고, 건별 기타소득금액이 5만 원을 넘으면 소득세 20%(제129조 제1항 제6호 라목) + 지방소득세(소득세의 10%, 지방세법 제103조의13) = 22%를 지급처가 원천징수합니다. 5만 원 이하는 과세최저한(제84조 제3호)으로 과세하지 않습니다.</p>
+    </div>
+
+    <div class="rule-box">
+      <span class="tag">② 공모전·대회 입상 상금·부상 · 필요경비 80% → 실효 4.4%</span>
+      <p>소득세법 제21조 제1항 제1호의 상금 중 <strong>다수가 순위 경쟁하는 대회에서 입상자가 받는 상금 및 부상</strong>과 공익법인이 주무관청의 승인을 받아 시상하는 상금·부상은 소득세법 시행령 제87조 제1항 제1호 가목에 따라 받은 금액의 80%를 필요경비로 의제합니다(실제 필요경비가 더 크면 초과분도 인정). 기타소득금액은 받은 금액의 20%가 되고, 여기에 22%를 적용하므로 실효세율은 4.4%입니다. 과세최저한 5만 원은 기타소득금액 기준이므로 받은 금액 250,000원까지는 세금이 0원입니다. 단순 추첨·투표 이벤트나 직원·가족처럼 참가 대상이 특정된 내부 행사는 80% 대상이 아닐 수 있습니다.</p>
+    </div>
+
+    <div class="rule-box">
+      <span class="tag">③ 체험단 원고료·일시 인적용역 · 필요경비 60% → 실효 8.8%</span>
+      <p>원고료(제21조 제1항 제15호 가목)나 고용관계 없이 일시적으로 제공한 인적용역의 대가(같은 항 제19호)는 시행령 제87조 제1항 제1호의2에 따라 받은 금액의 60%를 필요경비로 의제합니다. 기타소득금액은 받은 금액의 40%, 실효세율은 8.8%이고, 받은 금액 125,000원까지는 과세최저한으로 세금이 0원입니다. 체험단이 제품만 받은 경우에도 후기 작성의 대가라면 받은 날의 시가가 기타소득 총수입금액이 될 수 있으니 유형 ③에 시가를 넣어 확인하세요. 활동이 계속·반복적이면 사업소득(3.3%)으로 구분될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="chk-title">
+    <div class="chk-head">
+      <h2 id="chk-title" style="margin:0">수령 전 체크리스트</h2>
+      <span class="chk-count" id="chk-count">0 / 9 확인</span>
+    </div>
+    <ul class="chk-list">
+      <li><input type="checkbox" id="chk-1"><label for="chk-1">지급처의 공식 안내(공식 이메일·공식 폼)로 수령 절차를 확인했나요? 메신저·오픈채팅·개인 계좌로만 요구하면 주의하세요.</label></li>
+      <li><input type="checkbox" id="chk-2"><label for="chk-2">신분증 사본을 요청받았다면, 주민등록번호 뒤 6자리 등 불필요한 부분은 마스킹(가림)하고 '제출용' 문구를 적었나요? (원천세 신고에 필요한 실지명의 확인 범위만)</label></li>
+      <li><input type="checkbox" id="chk-3"><label for="chk-3">통장사본을 요청받았다면 계좌번호·예금주만 보이게 하고 잔액 등은 가렸나요?</label></li>
+      <li><input type="checkbox" id="chk-4"><label for="chk-4">비밀번호·인증번호(OTP)·카드번호를 묻지 않는다는 점을 확인했나요? 요구한다면 사기일 수 있으니 응하지 마세요.</label></li>
+      <li><input type="checkbox" id="chk-5"><label for="chk-5">5만 원 기준은 '받은 금액'이 아니라 필요경비를 뺀 '기타소득금액' 기준이고, 여러 건이면 합산하지 않고 건별로 판단한다는 점을 확인했나요?</label></li>
+      <li><input type="checkbox" id="chk-6"><label for="chk-6">현물 경품·협찬 물품은 받은 날의 시가(제조·판매업자 물품은 판매가액, 그 외는 시가)로 계산한다는 점을 알고, 판매 페이지·가격 캡처를 남겼나요?</label></li>
+      <li><input type="checkbox" id="chk-7"><label for="chk-7">공모전·대회 상금이라면 '다수가 순위 경쟁하는 대회 입상'에 해당해 80% 필요경비(실효 4.4%)가 적용되는지, 단순 추첨 이벤트가 아닌지 구분했나요?</label></li>
+      <li><input type="checkbox" id="chk-8"><label for="chk-8">지급처가 뗀 세금과 지급명세서·원천징수영수증을 확인하고, 받은 날짜·금액·원천징수액을 기록해 두었나요?</label></li>
+      <li><input type="checkbox" id="chk-9"><label for="chk-9">체험단·원고료가 계속·반복적이면 사업소득(3.3%)으로 구분될 수 있다는 점을 확인했나요?</label></li>
+    </ul>
+    <p class="box-p">체크 상태는 저장되지 않아요. 이 목록은 확인용이며 법적·세무 판단을 대신하지 않습니다.</p>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <p class="cta-kicker">유료 템플릿 B · 알바머니 통합 관리</p>
+    <h2 id="cta-title">경품 응모·당첨·제세공과금, 엑셀에서 한 번에 관리하세요</h2>
+    <p>근무시간·월급·주휴수당·포인트·쿠폰과 함께 응모일·발표일·당첨 여부·제세공과금 참고액까지 8개 탭으로 정리하는 엑셀 템플릿입니다.</p>
+    <p class="price"><span class="price-now">베타가 7,900원</span> <s>정가 14,900원</s> <span class="price-note">초반 20명 한정</span></p>
+    <!-- AUTO-CTA:cta-template-b:start -->
+    <a class="cta-btn" id="cta-template-b" href="index.html#template-b" data-cta="template-b">템플릿 B 구성·가격 보기</a>
+    <p class="cta-foot">지금은 구성 안내로 이동하며, 리틀리 등록 후 구매 페이지가 연결됩니다.</p>
+    <!-- AUTO-CTA:cta-template-b:end -->
+  </section>
+
+  <section class="box" aria-labelledby="assume-title">
+    <h2 id="assume-title">지금 화면이 가정한 조건</h2>
+    <dl class="kv">
+      <div><dt>유형</dt><dd id="as-type">일반 이벤트·추첨 경품</dd></div>
+      <div><dt>받은 금액 (현금 또는 현물 시가)</dt><dd id="as-amount">1,000,000원</dd></div>
+      <div><dt>필요경비 의제율</dt><dd id="as-expense">0% → 0원</dd></div>
+      <div><dt>기타소득금액</dt><dd id="as-income">1,000,000원</dd></div>
+      <div><dt>과세최저한 판정</dt><dd id="as-threshold">초과 → 과세</dd></div>
+    </dl>
+    <p class="box-p"><strong>계산 가정</strong>필요경비 = 받은 금액 × 의제율(0% / 80% / 60%) → 원 미만 절사 · 기타소득금액 = 받은 금액 − 필요경비 · 과세최저한: 건별 기타소득금액 5만 원 이하이면 소득세 0원(제84조 제3호) · 소득세 = 기타소득금액 × 20% → 원 미만 절사 · 지방소득세 = 소득세 × 10% → 원 미만 절사 · 실효세율 = 원천징수세액 합계 ÷ 받은 금액</p>
+    <p class="box-p"><strong>미반영 항목</strong>실제 소요된 필요경비(의제액을 초과하는 경우 추가 인정) · 복권 당첨금 등 별도 과세 소득 · 기타소득금액 연 300만 원 이하 분리과세 선택 · 다른 소득과의 합산 신고 · 지급처가 원천징수하지 않은 경우 · 가산세 · 지급처 자체 계산 기준</p>
+    <p class="box-p caution">원천징수는 지급처(주최·대행사)가 합니다. 지급처가 과세최저한·필요경비를 다르게 적용할 수 있으니 지급명세서·원천징수영수증으로 확인하세요. '세금을 안 낸다'는 의미가 아닙니다.</p>
+  </section>
+
+  <section class="box sources" aria-labelledby="src-title">
+    <h2 id="src-title">근거와 출처 <span class="basedate">법령 기준일 2026-12-21</span></h2>
+    <ul>
+      <li>소득세법 제21조(기타소득 — 제1항 제1호 상금, 제2호 복권·경품권·추첨권, 제15호 원고료, 제19호 인적용역) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1026637335" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      <li>소득세법 제84조(기타소득의 과세최저한 — 제3호: 그 밖의 기타소득금액이 건별로 5만 원 이하인 경우 과세하지 않음) — <a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=008400&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      <li>소득세법 제127조(원천징수의무)·제129조(원천징수세율 — 제1항 제6호 라목: 그 밖의 기타소득 100분의 20) — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029626627" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      <li>소득세법 시행령 제87조(기타소득의 필요경비계산 — 제1항 제1호 가목 80%, 제1호의2 60%) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1024401661" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      <li>소득세법 제24조 제2항·시행령 제51조 제5항(금전 외의 수입 — 판매가액 또는 시가) — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033294545" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      <li>지방세법 제103조의13(특별징수의무 — 원천징수하는 소득세의 100분의 10을 개인지방소득세로 특별징수) — <a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000226371" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      <li>국세청 안내 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7893&amp;mi=2227" target="_blank" rel="noopener noreferrer">기타소득의 원천징수·과세최저한·필요경비·원천징수세율</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7897&amp;mi=6461" target="_blank" rel="noopener noreferrer">원천징수영수증 교부·원고료 안내</a></li>
+    </ul>
+    <p class="box-p">법령·세율이 바뀌면 결과가 달라집니다. 이 페이지는 기준 변경 시 연 1회 점검·갱신합니다.</p>
+  </section>
+
+  <section class="box faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <details>
+      <summary>경품·이벤트에 당첨되면 세금은 얼마인가요?</summary>
+      <p>추첨으로 받는 일반 경품은 받은 금액(현물은 시가) 전액이 기타소득금액이 되고, 건별 기타소득금액이 5만 원을 넘으면 소득세 20% + 지방소득세(소득세의 10%) = 22%를 지급처가 원천징수합니다. 5만 원 이하면 과세최저한으로 소득세를 과세하지 않습니다.</p>
+    </details>
+    <details>
+      <summary>공모전·대회 상금도 22%인가요?</summary>
+      <p>아니요. 다수가 순위 경쟁하는 대회에서 입상자가 받는 상금·부상(공익법인이 주무관청 승인을 받아 시상하는 상금·부상 포함)은 소득세법 시행령 제87조 제1항 제1호 가목에 따라 받은 금액의 80%가 필요경비로 의제되어, 기타소득금액의 22%인 실효 4.4%만 원천징수됩니다. 단순 추첨·응모 이벤트는 80% 필요경비 대상이 아닙니다.</p>
+    </details>
+    <details>
+      <summary>5만 원 과세최저한은 받은 금액 기준인가요?</summary>
+      <p>아니요. 소득세법 제84조 제3호는 그 밖의 기타소득금액이 건별로 5만 원 이하인 경우 과세하지 않는다고 정하고 있습니다. 기준은 받은 금액이 아니라 필요경비를 뺀 기타소득금액이고, 여러 건이면 합산하지 않고 건별로 판단합니다. 그래서 60% 필요경비가 인정되는 원고료는 지급액 125,000원, 80%가 인정되는 대회 상금은 250,000원까지 세금이 0원입니다.</p>
+    </details>
+    <details>
+      <summary>현물 경품은 얼마로 계산하나요?</summary>
+      <p>금전 외의 것을 받으면 그 거래 당시의 가액으로 총수입금액을 계산합니다(소득세법 제24조 제2항). 물품을 준 곳이 제조·생산·판매업자라면 그 판매가액, 그 밖에는 시가를 기준으로 합니다(같은 법 시행령 제51조 제5항). 받은 날의 판매 페이지나 가격 자료를 남겨 두세요.</p>
+    </details>
+    <details>
+      <summary>신분증·통장사본을 요구하는데 괜찮나요?</summary>
+      <p>원천징수와 지급명세서 제출을 위해 지급처가 실지명의 등을 확인할 수 있습니다. 다만 공식 안내·공식 폼인지 확인하고, 사본에는 제출용 문구를 적고 주민등록번호 뒤 6자리·통장 잔액 등 불필요한 정보는 마스킹(가림)해서 보내세요. 비밀번호·인증번호(OTP)·카드번호를 묻는다면 응하지 마세요.</p>
+    </details>
+  </section>
+
+  <section class="disclaimer" aria-label="면책 안내">
+    <p>본 계산 결과는 참고용이며 법적·세무 자문이 아닙니다. 입력하신 값과 화면에 표시된 가정 조건, 법령 기준일(2026-12-21)에 따른 예상치로, 실제 금액과 적용 여부는 근로계약, 개인 소득·공제 상황, 법령 개정에 따라 달라질 수 있습니다. 정확한 판단은 고용노동부(1350)·국세청(126) 또는 전문가에게 확인하세요. 입력값은 서버로 전송되거나 저장되지 않습니다.</p>
+  </section>
+
+  <footer class="site-foot">
+    <a href="index.html">← 초니치 도구 목록</a>
+    <span>법령 기준일 2026-12-21</span>
+  </footer>
+</main>
+
+<script id="logic">
+/* ===== 계산 규칙 상수 =====
+   연 1회 갱신: 과세최저한·원천징수세율·필요경비 의제율이 바뀌면 아래 RULES 값만 고치면 됩니다.
+   근거(2026-12-21 대조):
+   - 소득세법 제21조 제1항 제1호·제2호·제15호·제19호
+   - 소득세법 제84조 제3호: 그 밖의 기타소득금액이 건별로 5만 원 이하인 경우 과세하지 않음
+   - 소득세법 제127조·제129조 제1항 제6호 라목: 그 밖의 기타소득 원천징수세율 100분의 20
+   - 소득세법 시행령 제87조 제1항 제1호 가목(80%)·제1호의2(60%)
+   - 지방세법 제103조의13 제1항: 원천징수 소득세의 100분의 10 개인지방소득세 특별징수 */
+var RULES = Object.freeze({
+  baseDate: '2026-12-21',
+  threshold: 50000,        // 과세최저한: 건별 기타소득금액 5만 원 이하 → 과세 없음
+  incomeTaxPct: 20,        // 소득세법 제129조 제1항 제6호 라목
+  localPct: 10,            // 지방세법 제103조의13 제1항 (소득세의 10%)
+  amountMin: 1,
+  amountMax: 1000000000,
+  checklistCount: 9,
+  types: Object.freeze({
+    prize: Object.freeze({
+      label: '일반 이벤트·추첨 경품',
+      expensePct: 0,
+      basis: '소득세법 제21조 제1항 제2호 · 의제 필요경비 없음',
+      hint: '복권·경품권·그 밖의 추첨권에 당첨되어 받는 금품(소득세법 제21조 제1항 제2호). 의제 필요경비가 없어 받은 금액 전액이 기타소득금액이에요. 건별 5만 원을 넘으면 22%를 원천징수합니다.'
+    }),
+    contest: Object.freeze({
+      label: '공모전·대회 입상 상금·부상',
+      expensePct: 80,
+      basis: '소득세법 시행령 제87조 제1항 제1호 가목 · 필요경비 80%',
+      hint: '다수가 순위 경쟁하는 대회에서 입상자가 받는 상금·부상(공익법인 주무관청 승인 시상 포함) — 소득세법 시행령 제87조 제1항 제1호 가목에 따라 받은 금액의 80%가 필요경비로 의제돼요. 단순 추첨·응모 이벤트는 해당되지 않아요.'
+    }),
+    experience: Object.freeze({
+      label: '체험단 원고료·일시 인적용역',
+      expensePct: 60,
+      basis: '소득세법 시행령 제87조 제1항 제1호의2 · 필요경비 60%',
+      hint: '체험단 원고료·강연료처럼 일시적으로 제공한 인적용역의 대가(소득세법 제21조 제1항 제15호·제19호) — 시행령 제87조 제1항 제1호의2에 따라 받은 금액의 60%가 필요경비로 의제돼요. 계속·반복 활동이면 사업소득(3.3%)으로 달라질 수 있어요.'
+    })
+  }),
+  defaults: { type: 'prize', amount: '1000000' }
+});
+
+function isBlank(v) {
+  return v === '' || v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
+}
+
+function parseNumber(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  if (isBlank(v)) return NaN;
+  var s = String(v).replace(/,/g, '').trim();
+  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+  return Number(s);
+}
+
+/* 입력 검증: ok=false 이면 화면에서 결과를 숨기고 errors[0]을 안내 */
+function validate(raw) {
+  var errors = [];
+  var out = {};
+
+  var type = raw.type;
+  if (!type || !RULES.types[type]) errors.push('받은 것의 유형을 선택해 주세요.');
+  else out.type = type;
+
+  var amount = parseNumber(raw.amount);
+  if (!isFinite(amount)) errors.push('받은 금액(현물은 시가)을 숫자로 입력해 주세요.');
+  else if (amount < RULES.amountMin || amount > RULES.amountMax) errors.push('받은 금액은 1 ~ 1,000,000,000원 사이로 입력해 주세요.');
+  else out.amount = Math.floor(amount);
+
+  return { ok: errors.length === 0, errors: errors, value: out };
+}
+
+/* 계산
+   필요경비 = floor(받은 금액 × 의제율 ÷ 100)        ← 원 미만 절사
+   기타소득금액 = 받은 금액 − 필요경비
+   과세최저한: 기타소득금액 ≤ 50,000원 → 소득세 0원
+   소득세 = floor(기타소득금액 × 20 ÷ 100)          ← 원 미만 절사
+   지방소득세 = floor(소득세 × 10 ÷ 100)             ← 원 미만 절사
+   원천징수세액 합계 = 소득세 + 지방소득세
+   실수령 예상 = 받은 금액 − 원천징수세액 합계 */
+function calculate(raw) {
+  var v = validate(raw);
+  if (!v.ok) return { ok: false, errors: v.errors, value: v.value, result: null };
+
+  var t = RULES.types[v.value.type];
+  var amount = v.value.amount;
+  var expense = Math.floor(amount * t.expensePct / 100);
+  var income = amount - expense;
+  var taxable = income > RULES.threshold;
+  var incomeTax = taxable ? Math.floor(income * RULES.incomeTaxPct / 100) : 0;
+  var localTax = taxable ? Math.floor(incomeTax * RULES.localPct / 100) : 0;
+  var total = incomeTax + localTax;
+  var net = amount - total;
+  var effectivePct = amount > 0 ? Math.round(total * 10000 / amount) / 100 : 0;
+
+  return {
+    ok: true, errors: [], value: v.value,
+    result: {
+      type: v.value.type, label: t.label, expensePct: t.expensePct, basis: t.basis,
+      amount: amount, expense: expense, income: income, threshold: RULES.threshold,
+      taxable: taxable, incomeTax: incomeTax, localTax: localTax, total: total,
+      net: net, effectivePct: effectivePct
+    }
+  };
+}
+</script>
+
+<script id="ui">
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + '원'; }
+  function pct(n) { return String(Math.round(n * 100) / 100) + '%'; }
+
+  var inputs = ['ptype', 'amount'];
+
+  function readRaw() {
+    return { type: $('ptype').value, amount: $('amount').value };
+  }
+
+  function updateChecklist() {
+    var n = 0;
+    for (var i = 1; i <= RULES.checklistCount; i++) {
+      var el = $('chk-' + i);
+      if (el && el.checked) n++;
+    }
+    $('chk-count').textContent = n + ' / ' + RULES.checklistCount + ' 확인';
+  }
+
+  function update() {
+    var raw = readRaw();
+    var t = RULES.types[raw.type] || RULES.types.prize;
+    $('type-hint').textContent = t.hint;
+
+    var res = calculate(raw);
+    var errBox = $('form-error');
+    if (!res.ok) {
+      $('result').hidden = true;
+      errBox.hidden = false;
+      errBox.textContent = res.errors[0] + (res.errors.length > 1 ? ' (외 ' + (res.errors.length - 1) + '건)' : '');
+      return;
+    }
+    errBox.hidden = true;
+    $('result').hidden = false;
+
+    var R = res.result;
+    var badge = $('verdict-badge');
+    var totalEl = $('tax-total');
+    var note = $('tax-note');
+
+    if (R.taxable) {
+      badge.textContent = '과세';
+      badge.className = 'badge pay';
+      totalEl.className = '';
+      totalEl.textContent = won(R.total);
+      note.textContent = '받은 금액 ' + won(R.amount) + '에서 필요경비 ' + won(R.expense) + '을 빼면 기타소득금액 ' + won(R.income) + '으로 과세최저한(건별 5만 원)을 넘어요. 소득세 ' + won(R.incomeTax) + ' + 지방소득세 ' + won(R.localTax) + ' = ' + won(R.total) + '이 원천징수되는 것으로 계산돼요(실수령 예상 ' + won(R.net) + ').';
+    } else {
+      badge.textContent = '비과세 (과세최저한)';
+      badge.className = 'badge ok';
+      totalEl.className = 'free';
+      totalEl.textContent = '0원';
+      note.textContent = '기타소득금액 ' + won(R.income) + '이 건별 과세최저한 5만 원 이하라서 원천징수되는 소득세가 없어요. 실제 지급처 처리와 지급명세서는 한 번 더 확인하세요.';
+    }
+
+    $('r-amount').textContent = won(R.amount);
+    $('r-expense').textContent = won(R.expense);
+    $('r-income').textContent = won(R.income);
+    $('r-threshold').textContent = R.taxable ? '초과 → 과세' : '5만 원 이하 → 과세 없음';
+    $('r-income-tax').textContent = won(R.incomeTax);
+    $('r-local-tax').textContent = won(R.localTax);
+    $('r-total').textContent = won(R.total);
+    $('r-net').textContent = won(R.net);
+    $('r-eff').textContent = pct(R.effectivePct);
+
+    $('as-type').textContent = R.label;
+    $('as-amount').textContent = won(R.amount);
+    $('as-expense').textContent = R.expensePct + '% → ' + won(R.expense);
+    $('as-income').textContent = won(R.income);
+    $('as-threshold').textContent = R.taxable ? '초과 → 과세' : '5만 원 이하 → 과세 없음';
+  }
+
+  function applyDefaults() {
+    var d = RULES.defaults;
+    $('ptype').value = d.type;
+    $('amount').value = d.amount;
+    update();
+  }
+
+  $('reset').addEventListener('click', applyDefaults);
+
+  inputs.forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  for (var i = 1; i <= RULES.checklistCount; i++) {
+    var chk = $('chk-' + i);
+    if (chk) chk.addEventListener('change', updateChecklist);
+  }
+
+  update();
+  updateChecklist();
+})();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"경품·체험단 제세공과금 계산기","url":"https://ungku970925-bit.github.io/chonichi/prize-tax-guide.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"초니치"},"description":"경품·이벤트 당첨, 공모전·대회 상금, 체험단 원고료의 기타소득금액과 원천징수세액(소득세 20% + 지방소득세)을 소득세법 원문 기준으로 계산하고 건별 기타소득금액 5만 원 과세최저한을 판정합니다."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"경품·이벤트에 당첨되면 세금은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"추첨으로 받는 일반 경품은 받은 금액(현물은 시가) 전액이 기타소득금액이 되고, 건별 기타소득금액이 5만 원을 넘으면 소득세 20% + 지방소득세(소득세의 10%) = 22%를 지급처가 원천징수합니다. 5만 원 이하면 과세최저한으로 소득세를 과세하지 않습니다."}},{"@type":"Question","name":"공모전·대회 상금도 22%인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 다수가 순위 경쟁하는 대회에서 입상자가 받는 상금·부상(공익법인이 주무관청 승인을 받아 시상하는 상금·부상 포함)은 소득세법 시행령 제87조 제1항 제1호 가목에 따라 받은 금액의 80%가 필요경비로 의제되어, 기타소득금액의 22%인 실효 4.4%만 원천징수됩니다. 단순 추첨·응모 이벤트는 80% 필요경비 대상이 아닙니다."}},{"@type":"Question","name":"5만 원 과세최저한은 받은 금액 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 소득세법 제84조 제3호는 그 밖의 기타소득금액이 건별로 5만 원 이하인 경우 과세하지 않는다고 정하고 있습니다. 기준은 받은 금액이 아니라 필요경비를 뺀 기타소득금액이고, 여러 건이면 합산하지 않고 건별로 판단합니다. 그래서 60% 필요경비가 인정되는 원고료는 지급액 125,000원, 80%가 인정되는 대회 상금은 250,000원까지 세금이 0원입니다."}},{"@type":"Question","name":"현물 경품은 얼마로 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"금전 외의 것을 받으면 그 거래 당시의 가액으로 총수입금액을 계산합니다(소득세법 제24조 제2항). 물품을 준 곳이 제조·생산·판매업자라면 그 판매가액, 그 밖에는 시가를 기준으로 합니다(같은 법 시행령 제51조 제5항). 받은 날의 판매 페이지나 가격 자료를 남겨 두세요."}},{"@type":"Question","name":"신분증·통장사본을 요구하는데 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"원천징수와 지급명세서 제출을 위해 지급처가 실지명의 등을 확인할 수 있습니다. 다만 공식 안내·공식 폼인지 확인하고, 사본에는 제출용 문구를 적고 주민등록번호 뒤 6자리·통장 잔액 등 불필요한 정보는 마스킹(가림)해서 보내세요. 비밀번호·인증번호(OTP)·카드번호를 묻는다면 응하지 마세요."}}]}
+</script>
+</body>
+</html>

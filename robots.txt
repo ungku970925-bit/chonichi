@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ungku970925-bit.github.io/chonichi/sitemap.xml
