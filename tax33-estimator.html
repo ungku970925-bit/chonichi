@@ -110,6 +110,14 @@ details{border-top:1px solid var(--line);padding:10px 0}
 details:first-of-type{border-top:0;padding-top:2px}
 summary{cursor:pointer;font-weight:700;font-size:14px;line-height:1.5}
 details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel-card{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:inherit;background:#fafcfb}
+.rel-card:hover{border-color:#a9cfc4}
+.rel-tag{display:inline-block;margin-bottom:4px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.rel-card strong{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.01em}
+.rel-desc{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.rel-note{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:420px){.rel-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -247,6 +255,33 @@ details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
       <p>실제 사업에 쓴 비용을 직접 입력하거나, 단순경비율 참고 모드에서 업종·연도에 맞는 경비율을 직접 넣어 필요경비를 계산할 수 있습니다. 기본값 30%는 예시를 위한 가정입니다.</p>
     </details>
   </section>
+
+  <nav class="box related" aria-labelledby="rel-title">
+    <h2 id="rel-title">다른 무료 웹툴도 써 보세요</h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="juhyu-compare.html" data-track="crosslink" data-from="tax33" data-to="juhyu">
+        <span class="rel-tag">무료 · 1호</span>
+        <strong>알바 주 15시간 주휴수당 비교</strong>
+        <span class="rel-desc">주 14시간과 15시간, 월 수령액 차이 비교</span>
+      </a>
+      <a class="rel-card" href="point-checklist.html" data-track="crosslink" data-from="tax33" data-to="point">
+        <span class="rel-tag">무료 · 3호</span>
+        <strong>소멸예정 포인트·쿠폰 체크리스트</strong>
+        <span class="rel-desc">만료일 D-day 자동 계산·소멸일 순 정리</span>
+      </a>
+      <a class="rel-card" href="prize-tax-guide.html" data-track="crosslink" data-from="tax33" data-to="prize">
+        <span class="rel-tag">무료 · 4호</span>
+        <strong>경품·체험단 제세공과금 계산기</strong>
+        <span class="rel-desc">경품 22%, 대회 상금 4.4%, 원고료 8.8% 구분</span>
+      </a>
+      <a class="rel-card" href="seller-margin.html" data-track="crosslink" data-from="tax33" data-to="seller">
+        <span class="rel-tag">무료 · 5호</span>
+        <strong>온라인 셀러 마진 계산기</strong>
+        <span class="rel-desc">플랫폼 수수료·배송비·광고비 반영 건당 순이익</span>
+      </a>
+    </div>
+    <p class="rel-note"><a href="index.html">← 초니치 무료 웹툴 전체 목록</a></p>
+  </nav>
 
   <section class="disclaimer" aria-label="면책 안내">
     <p>본 계산 결과는 참고용이며 법적·세무 자문이 아닙니다. 입력하신 값과 화면에 표시된 가정 조건, 법령 기준일(2026-12-21)에 따른 예상치로, 실제 금액과 적용 여부는 근로계약, 개인 소득·공제 상황, 법령 개정에 따라 달라질 수 있습니다. 정확한 판단은 고용노동부(1350)·국세청(126) 또는 전문가에게 확인하세요. 입력값은 서버로 전송되거나 저장되지 않습니다.</p>
