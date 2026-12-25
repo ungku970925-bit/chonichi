@@ -158,7 +158,7 @@ details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
     <form id="add-form" novalidate>
       <div class="grid2">
         <label class="field span2">항목명
-          <input id="f-name" type="text" maxlength="40" autocomplete="off" placeholder="예: 네이버페이 포인트">
+          <input id="f-name" type="text" maxlength="30" autocomplete="off" placeholder="예: 네이버페이 포인트">
           <span class="hint">1~30자 · 브랜드나 포인트 이름</span>
         </label>
         <label class="field">종류
@@ -214,22 +214,23 @@ details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
     <ul class="list" id="list"></ul>
   </section>
 
-  <section class="cta" aria-labelledby="cta-title" style="margin-top:16px">
-    <p class="cta-kicker">유료 템플릿 B · 알바머니 통합 관리</p>
+  <section class="cta" aria-labelledby="cta-title" id="cta" style="margin-top:16px">
+    <p class="cta-kicker">유료 템플릿 B · 알바머니 통합 관리 (엑셀 8개 탭)</p>
     <h2 id="cta-title">포인트·쿠폰 만료일, 엑셀에서 급여·근무시간과 함께 관리하세요</h2>
     <p>근무시간·월급·주휴수당·포인트·쿠폰·경품 응모까지 8개 탭으로 정리하는 엑셀 템플릿입니다. 만료 D-day가 자동으로 표시됩니다.</p>
     <p class="price"><span class="price-now">베타가 7,900원</span> <s>정가 14,900원</s> <span class="price-note">초반 20명 한정</span></p>
     <!-- AUTO-CTA:cta-template-b:start -->
-    <a class="cta-btn" id="cta-template-b" href="https://litt.ly/chonichi/sale/bQIxSNK" data-cta="template-b">템플릿 B 구매하기 →</a>
+    <a class="cta-btn" id="cta-template-b" href="https://litt.ly/chonichi/sale/bQIxSNK?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=point_cta&amp;utm_content=cta_template_b" data-cta="template-b" data-track="cta" data-from="point" data-to="littly" rel="noopener noreferrer">템플릿 B 구매하기 →</a>
     <p class="cta-foot">리틀리 구매 페이지로 이동합니다. 결제·다운로드·환불 안내는 판매 페이지에 함께 표시됩니다.</p>
     <!-- AUTO-CTA:cta-template-b:end -->
-    <p class="cta-alt">같은 파일을 그로블에서도 바로 살 수 있습니다: <a href="https://www.groble.im/products/L67hJS" data-cta="groble" rel="noopener noreferrer">그로블 직판 — 알바머니 통합 관리 7,900원 →</a></p>
+    <p class="cta-alt">같은 파일을 그로블에서도 바로 살 수 있습니다: <a href="https://www.groble.im/products/L67hJS?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=point_cta&amp;utm_content=cta_groble" data-cta="groble" data-track="cta" data-from="point" data-to="groble" rel="noopener noreferrer">그로블 직판 — 알바머니 통합 관리 7,900원 →</a></p>
+    <p class="cta-alt"><a href="index.html#template-b">템플릿 B·A+B 번들 소개 보기 →</a></p>
   </section>
 
   <section class="box" aria-labelledby="tips-title">
     <h2 id="tips-title">포인트 소멸시효, 이건 알아 두세요</h2>
     <ol>
-      <li>적립식 포인트는 상법상 상사채권 소멸시효 <strong>5년을 준용하는 것이 일반적 안내</strong>입니다(공정위 자료). 실제 소멸 기준과 기한은 각 서비스의 약관이 우선합니다.</li>
+      <li>적립식 포인트는 상법상 상사채권 소멸시효(상법 제64조) <strong>5년을 준용하는 것이 일반적 안내</strong>입니다(공정위 자료). 다만 약관으로 유효기간을 더 짧게 정할 수 있어(민법 제184조 제2항) 실제 소멸 기준과 기한은 각 서비스의 약관이 우선합니다.</li>
       <li>소멸 전 사전 고지가 충분하지 않아 분쟁이 된 사례가 한국소비자원에 접수되고 있습니다. 앱의 '소멸 예정 내역'과 약관을 함께 확인해 두세요.</li>
       <li>포인트·쿠폰마다 만료일이 다르므로, 이 체크리스트에 적어 두고 <strong>알림 기준(D-30 또는 D-7)</strong>을 정해 두면 기준 안에 들어온 항목에 '알림 대상' 표시가 붙습니다. 상태는 D-7 이하 <strong>긴급</strong>, D-30 이하 <strong>임박</strong>, 그 이후는 <strong>여유</strong>로 구분합니다.</li>
     </ol>
@@ -633,6 +634,24 @@ function makeSampleItems(todayNum) {
   items = loadItems();
   if (!storageOk) $('storage-warn').hidden = false;
   render();
+})();
+</script>
+<script id="cta-track">
+/* CTA 노출 GA4: CTA가 30% 보이면 view_promotion 1회. 클릭은 chonichi-track.js가 chonichi_click으로 보냄. */
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  var cta = document.getElementById('cta');
+  if (!cta || typeof window.IntersectionObserver !== 'function') return;
+  var sent = false;
+  function fire() {
+    if (sent) return;
+    sent = true;
+    if (typeof window.gtag === 'function') window.gtag('event', 'view_promotion', { promotion_id: 'template-b', promotion_name: '알바머니 통합 관리 엑셀', creative_slot: 'point_cta', source: 'point_cta' });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { fire(); io.disconnect(); break; }
+  }, { threshold: 0.3 });
+  io.observe(cta);
 })();
 </script>
 <script type="application/ld+json">
