@@ -214,6 +214,8 @@ details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
     <ul class="list" id="list"></ul>
   </section>
 
+  <p class="box" id="result-cta" style="text-align:center;font-weight:700"><a href="https://ungku970925-bit.github.io/chonichi/templates.html?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=mo_hygiene_20261226&amp;utm_content=point_result_cta#up-contract" data-track="cta" data-from="point" data-to="templates" data-cta="result_excel" rel="noopener">방금 계산한 내역, 1년치 누적·증빙 정리용 엑셀 보기 →</a></p>
+
   <section class="cta" aria-labelledby="cta-title" id="cta" style="margin-top:16px">
     <p class="cta-kicker">유료 템플릿 B · 알바머니 통합 관리 v2 (엑셀 8개 탭)</p>
     <h2 id="cta-title">포인트·쿠폰 만료일, 엑셀에서 급여·근무시간과 함께 관리하세요</h2>
@@ -640,8 +642,8 @@ function makeSampleItems(todayNum) {
 /* CTA 노출 GA4: CTA가 30% 보이면 view_promotion 1회. 클릭은 chonichi-track.js가 chonichi_click으로 보냄. */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  var cta = document.getElementById('cta');
-  if (!cta || typeof window.IntersectionObserver !== 'function') return;
+  var ctas = [document.getElementById('result-cta'), document.getElementById('cta')].filter(function (x) { return !!x; });
+  if (!ctas.length || typeof window.IntersectionObserver !== 'function') return;
   var sent = false;
   function fire() {
     if (sent) return;
@@ -651,7 +653,7 @@ function makeSampleItems(todayNum) {
   var io = new IntersectionObserver(function (entries) {
     for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { fire(); io.disconnect(); break; }
   }, { threshold: 0.3 });
-  io.observe(cta);
+  for (var j = 0; j < ctas.length; j++) io.observe(ctas[j]);
 })();
 </script>
 <script type="application/ld+json">

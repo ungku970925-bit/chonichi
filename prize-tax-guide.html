@@ -193,6 +193,8 @@ table.cmp thead th{font-size:12.5px;color:var(--muted);font-weight:700;border-bo
     </ul>
   </section>
 
+  <p class="box" id="result-cta" style="text-align:center;font-weight:700"><a href="https://ungku970925-bit.github.io/chonichi/templates.html?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=mo_hygiene_20261226&amp;utm_content=prize_result_cta#up-contract" data-track="cta" data-from="prize" data-to="templates" data-cta="result_excel" rel="noopener">방금 계산한 내역, 1년치 누적·증빙 정리용 엑셀 보기 →</a></p>
+
   <section class="card" aria-labelledby="cmp-title">
     <h2 id="cmp-title" style="margin:0 0 4px;font-size:16px">같은 100만 원, 유형별 비교</h2>
     <p class="box-p" style="margin-top:0">받은 금액이 1,000,000원일 때 유형별 계산 결과입니다.</p>
@@ -560,8 +562,8 @@ function calculate(raw) {
 /* CTA 노출 GA4: CTA가 30% 보이면 view_promotion 1회. 클릭은 chonichi-track.js가 chonichi_click으로 보냄. */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  var cta = document.getElementById('cta');
-  if (!cta || typeof window.IntersectionObserver !== 'function') return;
+  var ctas = [document.getElementById('result-cta'), document.getElementById('cta')].filter(function (x) { return !!x; });
+  if (!ctas.length || typeof window.IntersectionObserver !== 'function') return;
   var sent = false;
   function fire() {
     if (sent) return;
@@ -571,7 +573,7 @@ function calculate(raw) {
   var io = new IntersectionObserver(function (entries) {
     for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { fire(); io.disconnect(); break; }
   }, { threshold: 0.3 });
-  io.observe(cta);
+  for (var j = 0; j < ctas.length; j++) io.observe(ctas[j]);
 })();
 </script>
 

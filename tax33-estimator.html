@@ -6,12 +6,12 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VTNLG1MKPZ');</script>
 <script defer src="chonichi-track.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>프리랜서 3.3%·2.2% 원천징수 환급·추가납부 예상 계산기 (2027 개정) | 초니치</title>
-<meta name="description" content="2027년 1월 1일 지급분부터 인적용역 사업소득 원천징수율이 3.3%에서 2.2%(소득세 2% + 지방소득세 0.2%)로 내려갑니다. 지급 기준(2026년 3.3% / 2027년 2.2%)을 골라 기납부세액·실수령액과 종합소득세 예상 환급·추가납부를 계산하는 참고용 시뮬레이터입니다.">
+<title>프리랜서 3.3%·2.2% 원천징수 환급·추가납부 계산기 · 프리랜서 수입지출 관리 엑셀 양식 (2027 개정) | 초니치</title>
+<meta name="description" content="2027년 1월 1일 지급분부터 인적용역 사업소득 원천징수율이 3.3%에서 2.2%(소득세 2% + 지방소득세 0.2%)로 내려갑니다. 지급 기준(2026년 3.3% / 2027년 2.2%)을 골라 기납부세액·실수령액과 종합소득세 예상 환급·추가납부를 계산하고, 프리랜서 수입지출 관리 엑셀 양식(프리랜서 머니로그 v2)으로 1년치를 이어서 정리해 보세요. 입력값은 서버로 전송되지 않습니다.">
 <meta name="theme-color" content="#0a6e5f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="프리랜서 3.3%·2.2% 원천징수 환급·추가납부 예상 계산기 (2027 개정) | 초니치">
-<meta property="og:description" content="지급 기준(2026년 지급분 3.3% / 2027년 지급분 2.2%)을 고르면 기납부세액·실수령액과 종합소득세 예상 환급·추가납부를 비교해 보여줍니다.">
+<meta property="og:title" content="프리랜서 3.3%·2.2% 원천징수 환급·추가납부 계산기 · 프리랜서 수입지출 관리 엑셀 양식 (2027 개정) | 초니치">
+<meta property="og:description" content="지급 기준(2026년 지급분 3.3% / 2027년 지급분 2.2%)을 고르면 기납부세액·실수령액과 종합소득세 예상 환급·추가납부를 비교해 보여줍니다. 프리랜서 수입지출 관리 엑셀 양식으로 1년치 정리까지 이어서.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="초니치">
 <meta property="og:url" content="https://ungku970925-bit.github.io/chonichi/tax33-estimator.html">
@@ -141,493 +141,495 @@ details p{margin:8px 0 0;font-size:13.5px;color:#3d4b46;line-height:1.6}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html">초니<b>치</b></a>
-  <span class="crumb">무료 웹툴 2호 · 프리랜서 3.3%·2.2%</span>
+<a class="brand" href="index.html">초니<b>치</b></a>
+<span class="crumb">무료 웹툴 2호 · 프리랜서 3.3%·2.2%</span>
 </header>
 <main>
-  <section class="hero">
-    <p class="kicker">2027년 개정 반영 · 2026년 지급분 3.3% / 2027년 지급분 2.2%</p>
-    <h1>프리랜서 3.3%·2.2% 원천징수,<br>환급일까 추가납부일까</h1>
-    <p class="lead">지급 기준(2026년 지급분 3.3% / <b>2027년 지급분 2.2%</b>)을 고르면, 그 세율로 뗀 원천징수세액(기납부세액)과 실수령액을 종합소득세 예상 결정세액과 비교해 환급·추가납부 예상액을 보여줍니다.</p>
-  </section>
-  <section class="banner" aria-label="2027년 원천징수율 개정 안내">
-    <p><b>2027년 1월 1일 이후 지급분부터 3.3% → 2.2%</b>(소득세법 제129조①3 · 법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행). 기준은 일한 날이 아니라 <b>지급한 날</b>이고, 의료보건·보험설계사·방문판매·음료품 계약배달은 2027년에도 3.3%입니다. <button type="button" class="banner-btn" id="jump-2027">2027년 2.2%로 계산해 보기 →</button></p>
-  </section>
+<section class="hero">
+<p class="kicker">2027년 개정 반영 · 2026년 지급분 3.3% / 2027년 지급분 2.2%</p>
+<h1>프리랜서 3.3%·2.2% 원천징수,<br>환급일까 추가납부일까</h1>
+<p class="lead">지급 기준(2026년 지급분 3.3% / <b>2027년 지급분 2.2%</b>)을 고르면, 그 세율로 뗀 원천징수세액(기납부세액)과 실수령액을 종합소득세 예상 결정세액과 비교해 환급·추가납부 예상액을 보여줍니다. 계산 결과는 프리랜서 정산 엑셀 양식(8개 탭)으로 이어서 정리할 수 있어요.</p>
+</section>
+<section class="banner" aria-label="2027년 원천징수율 개정 안내">
+<p><b>2027년 1월 1일 이후 지급분부터 3.3% → 2.2%</b>(소득세법 제129조①3 · 법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행). 기준은 일한 날이 아니라 <b>지급한 날</b>이고, 의료보건·보험설계사·방문판매·음료품 계약배달은 2027년에도 3.3%입니다. <button type="button" class="banner-btn" id="jump-2027">2027년 2.2%로 계산해 보기 →</button></p>
+</section>
 
-  <noscript><p class="noscript">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<noscript><p class="noscript">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 
-  <section class="card" aria-labelledby="input-title">
-    <h2 id="input-title" class="sr-only">계산 조건 입력</h2>
-    <div class="field" role="radiogroup" aria-labelledby="payyear-title" style="margin-bottom:14px">
-      <span id="payyear-title">지급 기준 (원천징수율)</span>
-      <div class="seg">
-        <label><input type="radio" name="payYear" id="pay2026" value="2026" checked><span><b>2026년 지급분 · 3.3%</b><small>기존 · 소득세 3% + 지방세 0.3% · ~2026.12.31</small></span></label>
-        <label><input type="radio" name="payYear" id="pay2027" value="2027"><span><b>2027년 지급분 · 2.2%<em>개정</em></b><small>소득세 2% + 지방세 0.2% · 2027.1.1~</small></span></label>
-      </div>
-    </div>
-    <div class="grid2">
-      <label class="field span2"><span id="income-label">연간(누적) 3.3% 대상 총수입 (원)</span>
-        <input id="income" type="number" inputmode="numeric" value="30000000" min="0" max="1000000000" step="100000">
-        <span class="hint" id="income-hint">2026년 지급분으로 3.3%를 뗀 수입의 지급 전 금액 합계 (여러 거래처 합산)</span>
-      </label>
-      <label class="field span2">필요경비 (원)
-        <input id="expense" type="number" inputmode="numeric" value="9000000" min="0" max="1000000000" step="100000">
-        <span class="hint">사업에 쓴 비용 합계. 아래 참고 경비율로 계산할 수도 있어요.</span>
-      </label>
-    </div>
+<section class="card" aria-labelledby="input-title">
+<h2 id="input-title" class="sr-only">계산 조건 입력</h2>
+<div class="field" role="radiogroup" aria-labelledby="payyear-title" style="margin-bottom:14px">
+<span id="payyear-title">지급 기준 (원천징수율)</span>
+<div class="seg">
+<label><input type="radio" name="payYear" id="pay2026" value="2026" checked><span><b>2026년 지급분 · 3.3%</b><small>기존 · 소득세 3% + 지방세 0.3% · ~2026.12.31</small></span></label>
+<label><input type="radio" name="payYear" id="pay2027" value="2027"><span><b>2027년 지급분 · 2.2%<em>개정</em></b><small>소득세 2% + 지방세 0.2% · 2027.1.1~</small></span></label>
+</div>
+</div>
+<div class="grid2">
+<label class="field span2"><span id="income-label">연간(누적) 3.3% 대상 총수입 (원)</span>
+<input id="income" type="number" inputmode="numeric" value="30000000" min="0" max="1000000000" step="100000">
+<span class="hint" id="income-hint">2026년 지급분으로 3.3%를 뗀 수입의 지급 전 금액 합계 (여러 거래처 합산)</span>
+</label>
+<label class="field span2">필요경비 (원)
+<input id="expense" type="number" inputmode="numeric" value="9000000" min="0" max="1000000000" step="100000">
+<span class="hint">사업에 쓴 비용 합계. 아래 참고 경비율로 계산할 수도 있어요.</span>
+</label>
+</div>
 
-    <label class="toggle-row"><input id="useRate" type="checkbox"> 단순경비율 참고로 필요경비 계산 <span class="hint">업종·연도별 경비율을 직접 넣어 보조 계산</span></label>
-    <div id="rate-panel" class="weeks" hidden>
-      <h3>참고 경비율 (%)</h3>
-      <input id="rate" type="number" inputmode="decimal" value="30" min="0" max="100" step="0.1" aria-label="참고 경비율 (%)">
-      <p>필요경비 = 총수입 × 경비율(%). 입력한 경비율은 <strong>본인이 확인한 참고값</strong>이며, 실제 단순경비율은 업종·연도별로 다릅니다. <a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청 누리집</a>의 경비율 조회에서 확인한 값을 넣어 주세요. (기본값 30%는 화면 예시를 위한 가정입니다)</p>
-    </div>
+<label class="toggle-row"><input id="useRate" type="checkbox"> 단순경비율 참고로 필요경비 계산 <span class="hint">업종·연도별 경비율을 직접 넣어 보조 계산</span></label>
+<div id="rate-panel" class="weeks" hidden>
+<h3>참고 경비율 (%)</h3>
+<input id="rate" type="number" inputmode="decimal" value="30" min="0" max="100" step="0.1" aria-label="참고 경비율 (%)">
+<p>필요경비 = 총수입 × 경비율(%). 입력한 경비율은 <strong>본인이 확인한 참고값</strong>이며, 실제 단순경비율은 업종·연도별로 다릅니다. <a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청 누리집</a>의 경비율 조회에서 확인한 값을 넣어 주세요. (기본값 30%는 화면 예시를 위한 가정입니다)</p>
+</div>
 
-    <div class="grid2" style="margin-top:14px">
-      <label class="field">소득공제 합계 (원)
-        <input id="deduct" type="number" inputmode="numeric" value="1500000" min="0" max="1000000000" step="100000">
-        <span class="hint">기본공제(본인·부양가족)·국민연금·보험료 등</span>
-      </label>
-      <label class="field">세액공제 합계 (원)
-        <input id="credit" type="number" inputmode="numeric" value="0" min="0" max="1000000000" step="10000">
-        <span class="hint">근로세액·자녀·표준세액공제 등 (없으면 0)</span>
-      </label>
-    </div>
+<div class="grid2" style="margin-top:14px">
+<label class="field">소득공제 합계 (원)
+<input id="deduct" type="number" inputmode="numeric" value="1500000" min="0" max="1000000000" step="100000">
+<span class="hint">기본공제(본인·부양가족)·국민연금·보험료 등</span>
+</label>
+<label class="field">세액공제 합계 (원)
+<input id="credit" type="number" inputmode="numeric" value="0" min="0" max="1000000000" step="10000">
+<span class="hint">근로세액·자녀·표준세액공제 등 (없으면 0)</span>
+</label>
+</div>
 
-    <p id="form-error" class="error" role="alert" hidden></p>
-    <div class="card-foot"><button type="button" id="reset" class="link-btn">기본값으로 되돌리기</button></div>
-  </section>
+<p id="form-error" class="error" role="alert" hidden></p>
+<div class="card-foot"><button type="button" id="reset" class="link-btn">기본값으로 되돌리기</button></div>
+</section>
 
-  <section class="card result" id="result" aria-live="polite" aria-atomic="true">
-    <div class="diff">
-      <p class="diff-label"><span class="badge mode" id="mode-badge">2026년 지급분 · 3.3% 원천징수 기준</span></p>
-      <p class="diff-label" id="diff-label">추가납부 예상액</p>
-      <p class="diff-num"><span class="badge pay" id="verdict-badge">추가납부 예상</span><strong id="diff-amount">841,500원</strong></p>
-      <p class="diff-note" id="diff-note">총 결정세액(국세+지방세) 1,831,500원이 기납부세액(3.3%) 990,000원보다 841,500원 많아, 신고 후 약 841,500원을 더 낼 수 있어요.</p>
-    </div>
+<section class="card result" id="result" aria-live="polite" aria-atomic="true">
+<div class="diff">
+<p class="diff-label"><span class="badge mode" id="mode-badge">2026년 지급분 · 3.3% 원천징수 기준</span></p>
+<p class="diff-label" id="diff-label">추가납부 예상액</p>
+<p class="diff-num"><span class="badge pay" id="verdict-badge">추가납부 예상</span><strong id="diff-amount">841,500원</strong></p>
+<p class="diff-note" id="diff-note">총 결정세액(국세+지방세) 1,831,500원이 기납부세액(3.3%) 990,000원보다 841,500원 많아, 신고 후 약 841,500원을 더 낼 수 있어요.</p>
+</div>
 
-    <table class="cmp">
-      <caption>계산 내역</caption>
-      <tbody>
-        <tr><th scope="row">총수입 (지급 전 금액)</th><td id="r-income">30,000,000원</td></tr>
-        <tr><th scope="row">− 필요경비</th><td id="r-expense">9,000,000원</td></tr>
-        <tr class="sub"><th scope="row">= 소득금액</th><td id="r-income2">21,000,000원</td></tr>
-        <tr><th scope="row">− 소득공제</th><td id="r-deduct">1,500,000원</td></tr>
-        <tr class="sub"><th scope="row">= 과세표준</th><td id="r-taxbase">19,500,000원</td></tr>
-        <tr><th scope="row">적용 세율 · 누진공제</th><td id="r-rate">15% · 1,260,000원</td></tr>
-        <tr><th scope="row">산출세액</th><td id="r-gross">1,665,000원</td></tr>
-        <tr><th scope="row">− 세액공제</th><td id="r-credit">0원</td></tr>
-        <tr><th scope="row">결정세액 (국세)</th><td id="r-determined">1,665,000원</td></tr>
-        <tr><th scope="row">+ 지방소득세 (결정세액 × 10%)</th><td id="r-local">166,500원</td></tr>
-        <tr class="em"><th scope="row">총 결정세액 (국세 + 지방세)</th><td id="r-total">1,831,500원</td></tr>
-        <tr><th scope="row" id="r-prepaid-th">− 기납부세액 (수입 × 3.3%)</th><td id="r-prepaid">990,000원</td></tr>
-        <tr class="sub"><th scope="row">= 연간 실수령액 (총수입 − 기납부세액)</th><td id="r-net">29,010,000원</td></tr>
-        <tr class="em"><th scope="row">예상 차액 (환급·추가납부)</th><td id="r-diff">추가납부 841,500원</td></tr>
-      </tbody>
-    </table>
+<table class="cmp">
+<caption>계산 내역</caption>
+<tbody>
+<tr><th scope="row">총수입 (지급 전 금액)</th><td id="r-income">30,000,000원</td></tr>
+<tr><th scope="row">− 필요경비</th><td id="r-expense">9,000,000원</td></tr>
+<tr class="sub"><th scope="row">= 소득금액</th><td id="r-income2">21,000,000원</td></tr>
+<tr><th scope="row">− 소득공제</th><td id="r-deduct">1,500,000원</td></tr>
+<tr class="sub"><th scope="row">= 과세표준</th><td id="r-taxbase">19,500,000원</td></tr>
+<tr><th scope="row">적용 세율 · 누진공제</th><td id="r-rate">15% · 1,260,000원</td></tr>
+<tr><th scope="row">산출세액</th><td id="r-gross">1,665,000원</td></tr>
+<tr><th scope="row">− 세액공제</th><td id="r-credit">0원</td></tr>
+<tr><th scope="row">결정세액 (국세)</th><td id="r-determined">1,665,000원</td></tr>
+<tr><th scope="row">+ 지방소득세 (결정세액 × 10%)</th><td id="r-local">166,500원</td></tr>
+<tr class="em"><th scope="row">총 결정세액 (국세 + 지방세)</th><td id="r-total">1,831,500원</td></tr>
+<tr><th scope="row" id="r-prepaid-th">− 기납부세액 (수입 × 3.3%)</th><td id="r-prepaid">990,000원</td></tr>
+<tr class="sub"><th scope="row">= 연간 실수령액 (총수입 − 기납부세액)</th><td id="r-net">29,010,000원</td></tr>
+<tr class="em"><th scope="row">예상 차액 (환급·추가납부)</th><td id="r-diff">추가납부 841,500원</td></tr>
+</tbody>
+</table>
 
-    <ul class="chips" aria-label="계산 가정 요약">
-      <li id="chip-withholding">3.3% = 소득세 3% + 지방소득세 0.3%</li>
-      <li>종합소득세율 8단계 6~45%</li>
-      <li>지방소득세 = 결정세액 × 10%</li>
-      <li>원 미만 절사</li>
-    </ul>
-  </section>
+<ul class="chips" aria-label="계산 가정 요약">
+<li id="chip-withholding">3.3% = 소득세 3% + 지방소득세 0.3%</li>
+<li>종합소득세율 8단계 6~45%</li>
+<li>지방소득세 = 결정세액 × 10%</li>
+<li>원 미만 절사</li>
+</ul>
+</section>
 
-  <section class="box" id="compare-2027" aria-labelledby="cmp-title">
-    <h2 id="cmp-title">2026년(3.3%) vs 2027년(2.2%) — 지금 입력값으로 비교</h2>
-    <div class="tbl-scroll">
-    <table class="cmp">
-      <thead><tr><th scope="col">구분</th><th scope="col">2026년 지급분<br>3.3%</th><th scope="col">2027년 지급분<br>2.2%</th><th scope="col">차이<br>(2.2% − 3.3%)</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">원천징수 기납부세액</th><td id="cmp-prepaid-26">990,000원</td><td id="cmp-prepaid-27">660,000원</td><td id="cmp-prepaid-diff">−330,000원</td></tr>
-        <tr><th scope="row">연간 실수령액</th><td id="cmp-net-26">29,010,000원</td><td id="cmp-net-27">29,340,000원</td><td id="cmp-net-diff">+330,000원</td></tr>
-        <tr><th scope="row">5월 신고 예상</th><td id="cmp-diff-26">추가납부 841,500원</td><td id="cmp-diff-27">추가납부 1,171,500원</td><td id="cmp-diff-diff">+330,000원</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="box-p" id="cmp-note">최종 결정세액은 두 경우 모두 1,831,500원으로 같습니다. 2.2%는 미리 떼는 세금이 330,000원 줄어드는 것이라 연간 실수령액은 늘고, 5월 신고에서는 추가납부가 늘거나 환급이 줄어듭니다.</p>
-    <p class="box-p" id="cmp-examples"><strong>예시</strong>소득공제 150만·세액공제 0·일반 인적용역 기준: ①수입 3,000만·경비 900만 → 추가납부 841,500원(3.3%) / 1,171,500원(2.2%) ②수입 3,000만·경비 2,000만 → 환급 429,000원 / 환급 99,000원 ③수입 1,000만·경비 350만 → 차이 없음 / 추가납부 110,000원. 월 300만 원이면 원천징수 99,000원→66,000원(실수령 2,901,000원→2,934,000원).</p>
-  </section>
+<p class="box" id="result-cta" style="text-align:center;font-weight:700"><a href="https://ungku970925-bit.github.io/chonichi/templates.html?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=mo_hygiene_20261226&amp;utm_content=tax33_result_cta#up-quote" data-track="cta" data-from="tax33" data-to="templates" data-cta="result_excel" rel="noopener">방금 계산한 내역, 1년치 누적·증빙 정리용 엑셀 보기 →</a></p>
 
-  <section class="cta" aria-labelledby="cta-title" id="cta">
-    <p class="cta-kicker">유료 템플릿 A · 프리랜서 머니로그</p>
-    <h2 id="cta-title">이 계산, 해마다 반복하지 말고 한 엑셀에서 관리하세요</h2>
-    <p>수입 기록·원천징수·지출·예상 세액·신고 준비까지 8개 탭으로 정리하는 프리랜서 머니로그 v2 엑셀 템플릿입니다. A+B 번들 정가 29,900원.</p>
-    <p class="price"><span class="price-now">베타가 9,900원</span> <s>정가 19,900원</s> <span class="price-note">초반 20명 한정</span></p>
-    <!-- AUTO-CTA:cta-template-a:start -->
-    <a class="cta-btn" id="cta-template-a" href="https://litt.ly/chonichi/sale/bQIxSNK?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=tax33_2027&amp;utm_content=cta_template_a" data-cta="template-a" data-track="cta" data-from="tax33" data-to="littly" rel="noopener noreferrer">템플릿 A 구매하기 →</a>
-    <p class="cta-foot">리틀리 구매 페이지로 이동합니다. 결제·다운로드·환불 안내는 판매 페이지에 함께 표시됩니다.</p>
-    <!-- AUTO-CTA:cta-template-a:end -->
-    <p class="cta-alt">같은 파일을 그로블에서도 바로 살 수 있습니다: <a href="https://www.groble.im/products/KLUjDL?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=tax33_2027&amp;utm_content=cta_groble" data-cta="groble" data-track="cta" data-from="tax33" data-to="groble" rel="noopener noreferrer">그로블 직판 — 프리랜서 머니로그 9,900원 →</a></p>
-    <p class="cta-alt"><a href="index.html#template-a">템플릿 A·A+B 번들 소개 보기 →</a></p>
-  </section>
+<section class="box" id="compare-2027" aria-labelledby="cmp-title">
+<h2 id="cmp-title">2026년(3.3%) vs 2027년(2.2%) — 지금 입력값으로 비교</h2>
+<div class="tbl-scroll">
+<table class="cmp">
+<thead><tr><th scope="col">구분</th><th scope="col">2026년 지급분<br>3.3%</th><th scope="col">2027년 지급분<br>2.2%</th><th scope="col">차이<br>(2.2% − 3.3%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">원천징수 기납부세액</th><td id="cmp-prepaid-26">990,000원</td><td id="cmp-prepaid-27">660,000원</td><td id="cmp-prepaid-diff">−330,000원</td></tr>
+<tr><th scope="row">연간 실수령액</th><td id="cmp-net-26">29,010,000원</td><td id="cmp-net-27">29,340,000원</td><td id="cmp-net-diff">+330,000원</td></tr>
+<tr><th scope="row">5월 신고 예상</th><td id="cmp-diff-26">추가납부 841,500원</td><td id="cmp-diff-27">추가납부 1,171,500원</td><td id="cmp-diff-diff">+330,000원</td></tr>
+</tbody>
+</table>
+</div>
+<p class="box-p" id="cmp-note">최종 결정세액은 두 경우 모두 1,831,500원으로 같습니다. 2.2%는 미리 떼는 세금이 330,000원 줄어드는 것이라 연간 실수령액은 늘고, 5월 신고에서는 추가납부가 늘거나 환급이 줄어듭니다.</p>
+<p class="box-p" id="cmp-examples"><strong>예시</strong>소득공제 150만·세액공제 0·일반 인적용역 기준: ①수입 3,000만·경비 900만 → 추가납부 841,500원(3.3%) / 1,171,500원(2.2%) ②수입 3,000만·경비 2,000만 → 환급 429,000원 / 환급 99,000원 ③수입 1,000만·경비 350만 → 차이 없음 / 추가납부 110,000원. 월 300만 원이면 원천징수 99,000원→66,000원(실수령 2,901,000원→2,934,000원).</p>
+</section>
 
-  <section class="box" aria-labelledby="assume-title">
-    <h2 id="assume-title">지금 화면이 가정한 조건</h2>
-    <dl class="kv">
-      <div><dt>지급 기준 · 원천징수율</dt><dd id="as-year">2026년 지급분 · 3.3% (소득세 3% + 지방세 0.3%)</dd></div>
-      <div><dt id="as-income-label">총수입 (3.3% 대상)</dt><dd id="as-income">30,000,000원</dd></div>
-      <div><dt>필요경비</dt><dd id="as-expense">9,000,000원 (직접 입력)</dd></div>
-      <div><dt>소득금액</dt><dd id="as-income2">21,000,000원</dd></div>
-      <div><dt>소득공제 합계</dt><dd id="as-deduct">1,500,000원</dd></div>
-      <div><dt>세액공제 합계</dt><dd id="as-credit">0원</dd></div>
-      <div><dt>과세표준</dt><dd id="as-taxbase">19,500,000원</dd></div>
-      <div><dt>적용 세율 · 누진공제</dt><dd id="as-bracket">15% · 1,260,000원</dd></div>
-    </dl>
-    <p class="box-p"><strong>계산 가정</strong>과세표준 = max(0, 총수입 − 필요경비 − 소득공제) · 산출세액 = max(0, 과세표준 × 세율 − 누진공제) → 원 미만 절사 · 결정세액 = max(0, 산출세액 − 세액공제) · 지방소득세 = 결정세액 × 10% → 원 미만 절사 · <span id="as-formula-prepay">기납부세액 = 총수입 × 3.3% → 원 미만 절사 · 실수령액 = 총수입 − 기납부세액</span> · 차액 = (결정세액 + 지방소득세) − 기납부세액</p>
-    <p class="box-p"><strong>미반영 항목</strong>4대보험(사업소득 건강보험 등 별도 부과) · 기장 여부 · 가산세 · 다른 소득(근로·사업·기타소득)과의 합산 · 실제 단순·기준경비율 · 감면·공제 세부 요건 · 분납·성실신고 · 연말·연초 지급일과 귀속연도가 어긋나는 대금의 귀속 판단 등</p>
-    <p class="box-p caution">'환급받습니다'·'신고 안 해도 됩니다'를 의미하지 않습니다. 3.3%를 떼었어도 종합소득세 신고 대상입니다. 확정 세액이 아닌 참고용 시뮬레이션입니다.</p>
-  </section>
+<section class="cta" aria-labelledby="cta-title" id="cta">
+<p class="cta-kicker">유료 템플릿 A · 프리랜서 머니로그</p>
+<h2 id="cta-title">프리랜서 정산 엑셀 양식 — 이 계산, 해마다 반복하지 말고 한 파일에서 관리하세요</h2>
+<p>수입 기록·원천징수·지출·예상 세액·신고 준비까지 8개 탭으로 정리하는 프리랜서 수입지출 관리 엑셀, 프리랜서 머니로그 v2입니다. A+B 번들 정가 29,900원.</p>
+<p class="price"><span class="price-now">베타가 9,900원</span> <s>정가 19,900원</s> <span class="price-note">초반 20명 한정</span></p>
+<!-- AUTO-CTA:cta-template-a:start -->
+<a class="cta-btn" id="cta-template-a" href="https://litt.ly/chonichi/sale/bQIxSNK?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=tax33_2027&amp;utm_content=cta_template_a" data-cta="template-a" data-track="cta" data-from="tax33" data-to="littly" rel="noopener noreferrer">템플릿 A 구매하기 →</a>
+<p class="cta-foot">리틀리 구매 페이지로 이동합니다. 결제·다운로드·환불 안내는 판매 페이지에 함께 표시됩니다.</p>
+<!-- AUTO-CTA:cta-template-a:end -->
+<p class="cta-alt">같은 파일을 그로블에서도 바로 살 수 있습니다: <a href="https://www.groble.im/products/KLUjDL?utm_source=chonichi&amp;utm_medium=webtool&amp;utm_campaign=tax33_2027&amp;utm_content=cta_groble" data-cta="groble" data-track="cta" data-from="tax33" data-to="groble" rel="noopener noreferrer">그로블 직판 — 프리랜서 머니로그 9,900원 →</a></p>
+<p class="cta-alt"><a href="index.html#template-a">템플릿 A·A+B 번들 소개 보기 →</a></p>
+</section>
 
-  <section class="box sources" aria-labelledby="src-title">
-    <h2 id="src-title">근거와 출처 <span class="basedate">법령 기준일 2026-12-25</span></h2>
-    <ul>
-      <li>2027.1.1. 이후 지급분부터 일반 인적용역 사업소득 소득세 2%(지방세 포함 2.2%) · 예외(의료보건·보험모집·방문판매·음료품 계약배달) 3% · 외국인 직업운동가 20% — 소득세법 제129조제1항제3호(법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행), 부칙 제16조("시행 이후 소득을 지급하는 경우부터 적용") <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">제129조 원문</a></li>
-      <li>개인지방소득세 = 원천징수 소득세의 100분의 10 — 지방세법 제103조의13 <a href="https://www.law.go.kr/lsLinkProc.do?joNo=010313&amp;lsClsCd=L&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">원문</a></li>
-      <li>3.3% 구성(소득세 3% + 지방소득세 0.3%)·종합소득세율 8단계·누진공제 — <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=debb21ce256f4fee6b1a810634473792" target="_blank" rel="noopener noreferrer">국세청 신규사업자 세금 특강</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청 누리집</a></li>
-      <li>소득세법 제55조(세율)·제70조(신고 기간 매년 5.1~5.31) — <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a> · 귀속연도(수입시기)는 용역대가 지급 약정일·용역 완료일 중 빠른 날 — 시행령 제48조제8호</li>
-    </ul>
-    <p class="box-p">세율은 <b>지급일</b> 기준, 귀속연도는 용역 완료일·지급 약정일 중 빠른 날 기준입니다. 2027년 5월 신고는 2026년 귀속분(대부분 3.3%)이 대상이고, 2.2%가 온전히 반영되는 첫 신고는 2028년 5월(2027년 귀속)입니다. 연말·연초 대금은 지급일과 귀속연도를 나눠 확인하세요. (2026-12-25 소득세법 제129조 개정 반영)</p>
-  </section>
+<section class="box" aria-labelledby="assume-title">
+<h2 id="assume-title">지금 화면이 가정한 조건</h2>
+<dl class="kv">
+<div><dt>지급 기준 · 원천징수율</dt><dd id="as-year">2026년 지급분 · 3.3% (소득세 3% + 지방세 0.3%)</dd></div>
+<div><dt id="as-income-label">총수입 (3.3% 대상)</dt><dd id="as-income">30,000,000원</dd></div>
+<div><dt>필요경비</dt><dd id="as-expense">9,000,000원 (직접 입력)</dd></div>
+<div><dt>소득금액</dt><dd id="as-income2">21,000,000원</dd></div>
+<div><dt>소득공제 합계</dt><dd id="as-deduct">1,500,000원</dd></div>
+<div><dt>세액공제 합계</dt><dd id="as-credit">0원</dd></div>
+<div><dt>과세표준</dt><dd id="as-taxbase">19,500,000원</dd></div>
+<div><dt>적용 세율 · 누진공제</dt><dd id="as-bracket">15% · 1,260,000원</dd></div>
+</dl>
+<p class="box-p"><strong>계산 가정</strong>과세표준 = max(0, 총수입 − 필요경비 − 소득공제) · 산출세액 = max(0, 과세표준 × 세율 − 누진공제) → 원 미만 절사 · 결정세액 = max(0, 산출세액 − 세액공제) · 지방소득세 = 결정세액 × 10% → 원 미만 절사 · <span id="as-formula-prepay">기납부세액 = 총수입 × 3.3% → 원 미만 절사 · 실수령액 = 총수입 − 기납부세액</span> · 차액 = (결정세액 + 지방소득세) − 기납부세액</p>
+<p class="box-p"><strong>미반영 항목</strong>4대보험(사업소득 건강보험 등 별도 부과) · 기장 여부 · 가산세 · 다른 소득(근로·사업·기타소득)과의 합산 · 실제 단순·기준경비율 · 감면·공제 세부 요건 · 분납·성실신고 · 연말·연초 지급일과 귀속연도가 어긋나는 대금의 귀속 판단 등</p>
+<p class="box-p caution">'환급받습니다'·'신고 안 해도 됩니다'를 의미하지 않습니다. 3.3%를 떼었어도 종합소득세 신고 대상입니다. 확정 세액이 아닌 참고용 시뮬레이션입니다.</p>
+</section>
 
-  <section class="box faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">자주 묻는 질문</h2>
-    <details>
-      <summary>2027년부터 정말 2.2%로 낮아지나요? 누가 해당되나요?</summary>
-      <p>네. 소득세법 제129조제1항제3호 개정(법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행)으로 2027년 1월 1일 이후 지급분부터 일반 인적용역 사업소득의 소득세율이 3%→2%로 내려갑니다. 소득세의 10%인 개인지방소득세 0.2%를 더하면 2.2%입니다. 의료보건 용역(대통령령), 보험모집인(보험설계사), 방문판매·후원방문판매원, 음료품 계약배달 판매원은 2027년에도 3%(3.3%) 그대로이고, 외국인 직업운동가(프로구단 계약)는 20%입니다.</p>
-    </details>
-    <details>
-      <summary>일한 날과 받은 날 중 언제를 기준으로 하나요?</summary>
-      <p>적용 세율은 <b>지급한 날</b> 기준입니다(부칙 제16조: 시행 이후 원천징수의무자가 소득을 지급하는 경우부터 적용). 2026년 12월에 끝낸 일도 2027년 1월 1일 이후 지급되면 2.2%, 2027년에 할 일을 2026년 12월에 먼저 받으면 3.3%입니다. 반면 종합소득세의 귀속연도는 용역 제공 완료일·지급 약정일 중 빠른 날(시행령 제48조제8호) 기준이라, 2027년 5월 신고는 2026년 귀속분이 대상이고 2.2%가 온전히 반영되는 첫 신고는 2028년 5월(2027년 귀속)입니다.</p>
-    </details>
-    <details>
-      <summary>2.2%가 되면 세금을 덜 내나요?</summary>
-      <p>아니요. 원천징수는 선납하는 세금이라 최종 결정세액은 2027년에도 같은 8단계 세율·지방소득세 10%로 그대로이고, 덜 뗀 만큼 5월 확정신고에서 추가납부가 늘거나 환급이 줄어듭니다. 대신 매달 실수령액은 늘어납니다(월 300만 원: 원천징수 99,000원→66,000원, 실수령 2,901,000원→2,934,000원).</p>
-    </details>
-    <details>
-      <summary>3.3%·2.2%를 떼고 받았으면 세금 신고가 끝난 건가요?</summary>
-      <p>아니요. 3.3%(소득세 3% + 지방소득세 0.3%), 2027년 지급분부터는 2.2%(소득세 2% + 지방소득세 0.2%)는 사업소득을 지급할 때 떼는 선납 성격의 원천징수입니다. 종합소득세 신고(매년 5월 1일~5월 31일)에서 수입·필요경비·공제를 합산해 정산하므로 추가납부일 수도, 환급일 수도 있습니다.</p>
-    </details>
-    <details>
-      <summary>필요경비는 어떻게 넣나요?</summary>
-      <p>실제 사업에 쓴 비용을 직접 입력하거나, 단순경비율 참고 모드에서 업종·연도에 맞는 경비율을 직접 넣어 계산할 수 있습니다. 기본값 30%는 예시를 위한 가정입니다.</p>
-    </details>
-  </section>
+<section class="box sources" aria-labelledby="src-title">
+<h2 id="src-title">근거와 출처 <span class="basedate">법령 기준일 2026-12-25</span></h2>
+<ul>
+<li>2027.1.1. 이후 지급분부터 일반 인적용역 사업소득 소득세 2%(지방세 포함 2.2%) · 예외(의료보건·보험모집·방문판매·음료품 계약배달) 3% · 외국인 직업운동가 20% — 소득세법 제129조제1항제3호(법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행), 부칙 제16조("시행 이후 소득을 지급하는 경우부터 적용") <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">제129조 원문</a></li>
+<li>개인지방소득세 = 원천징수 소득세의 100분의 10 — 지방세법 제103조의13 <a href="https://www.law.go.kr/lsLinkProc.do?joNo=010313&amp;lsClsCd=L&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener noreferrer">원문</a></li>
+<li>3.3% 구성(소득세 3% + 지방소득세 0.3%)·종합소득세율 8단계·누진공제 — <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=debb21ce256f4fee6b1a810634473792" target="_blank" rel="noopener noreferrer">국세청 신규사업자 세금 특강</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청 누리집</a></li>
+<li>소득세법 제55조(세율)·제70조(신고 기간 매년 5.1~5.31) — <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a> · 귀속연도(수입시기)는 용역대가 지급 약정일·용역 완료일 중 빠른 날 — 시행령 제48조제8호</li>
+</ul>
+<p class="box-p">세율은 <b>지급일</b> 기준, 귀속연도는 용역 완료일·지급 약정일 중 빠른 날 기준입니다. 2027년 5월 신고는 2026년 귀속분(대부분 3.3%)이 대상이고, 2.2%가 온전히 반영되는 첫 신고는 2028년 5월(2027년 귀속)입니다. 연말·연초 대금은 지급일과 귀속연도를 나눠 확인하세요. (2026-12-25 소득세법 제129조 개정 반영)</p>
+</section>
 
-  <nav class="box related" aria-labelledby="rel-title">
-    <h2 id="rel-title">다른 무료 웹툴도 써 보세요</h2>
-    <div class="rel-grid">
-      <a class="rel-card" href="juhyu-compare.html" data-track="crosslink" data-from="tax33" data-to="juhyu">
-        <span class="rel-tag">무료 · 1호</span>
-        <strong>알바 주 15시간 주휴수당 비교</strong>
-        <span class="rel-desc">주 14시간과 15시간, 월 수령액 차이 비교</span>
-      </a>
-      <a class="rel-card" href="point-checklist.html" data-track="crosslink" data-from="tax33" data-to="point">
-        <span class="rel-tag">무료 · 3호</span>
-        <strong>소멸예정 포인트·쿠폰 체크리스트</strong>
-        <span class="rel-desc">만료일 D-day 자동 계산·소멸일 순 정리</span>
-      </a>
-      <a class="rel-card" href="prize-tax-guide.html" data-track="crosslink" data-from="tax33" data-to="prize">
-        <span class="rel-tag">무료 · 4호</span>
-        <strong>경품·체험단 제세공과금 계산기</strong>
-        <span class="rel-desc">경품 22%, 대회 상금 4.4%, 원고료 8.8% 구분</span>
-      </a>
-      <a class="rel-card" href="seller-margin.html" data-track="crosslink" data-from="tax33" data-to="seller">
-        <span class="rel-tag">무료 · 5호</span>
-        <strong>온라인 셀러 마진 계산기</strong>
-        <span class="rel-desc">플랫폼 수수료·배송비·광고비 반영 건당 순이익</span>
-      </a>
-      <a class="rel-card" href="templates.html#quote-invoice" data-track="crosslink" data-from="tax33" data-to="templates">
-        <span class="rel-tag">무료 양식 · 배포소</span>
-        <strong>견적서·거래명세서 엑셀 양식</strong>
-        <span class="rel-desc">부가세 10%·원천징수 3.3% 자동 계산 · 인쇄 1장 무료</span>
-      </a>
-    </div>
-    <p class="rel-note"><a href="index.html">← 초니치 무료 웹툴 전체 목록</a></p>
-  </nav>
+<section class="box faq" aria-labelledby="faq-title">
+<h2 id="faq-title">자주 묻는 질문</h2>
+<details>
+<summary>2027년부터 정말 2.2%로 낮아지나요? 누가 해당되나요?</summary>
+<p>네. 소득세법 제129조제1항제3호 개정(법률 제22151호, 2026. 12. 22. 공포, 2027. 1. 1. 시행)으로 2027년 1월 1일 이후 지급분부터 일반 인적용역 사업소득의 소득세율이 3%→2%로 내려갑니다. 소득세의 10%인 개인지방소득세 0.2%를 더하면 2.2%입니다. 의료보건 용역(대통령령), 보험모집인(보험설계사), 방문판매·후원방문판매원, 음료품 계약배달 판매원은 2027년에도 3%(3.3%) 그대로이고, 외국인 직업운동가(프로구단 계약)는 20%입니다.</p>
+</details>
+<details>
+<summary>일한 날과 받은 날 중 언제를 기준으로 하나요?</summary>
+<p>적용 세율은 <b>지급한 날</b> 기준입니다(부칙 제16조: 시행 이후 원천징수의무자가 소득을 지급하는 경우부터 적용). 2026년 12월에 끝낸 일도 2027년 1월 1일 이후 지급되면 2.2%, 2027년에 할 일을 2026년 12월에 먼저 받으면 3.3%입니다. 반면 종합소득세의 귀속연도는 용역 제공 완료일·지급 약정일 중 빠른 날(시행령 제48조제8호) 기준이라, 2027년 5월 신고는 2026년 귀속분이 대상이고 2.2%가 온전히 반영되는 첫 신고는 2028년 5월(2027년 귀속)입니다.</p>
+</details>
+<details>
+<summary>2.2%가 되면 세금을 덜 내나요?</summary>
+<p>아니요. 원천징수는 선납하는 세금이라 최종 결정세액은 2027년에도 같은 8단계 세율·지방소득세 10%로 그대로이고, 덜 뗀 만큼 5월 확정신고에서 추가납부가 늘거나 환급이 줄어듭니다. 대신 매달 실수령액은 늘어납니다(월 300만 원: 원천징수 99,000원→66,000원, 실수령 2,901,000원→2,934,000원).</p>
+</details>
+<details>
+<summary>3.3%·2.2%를 떼고 받았으면 세금 신고가 끝난 건가요?</summary>
+<p>아니요. 3.3%(소득세 3% + 지방소득세 0.3%), 2027년 지급분부터는 2.2%(소득세 2% + 지방소득세 0.2%)는 사업소득을 지급할 때 떼는 선납 성격의 원천징수입니다. 종합소득세 신고(매년 5월 1일~5월 31일)에서 수입·필요경비·공제를 합산해 정산하므로 추가납부일 수도, 환급일 수도 있습니다.</p>
+</details>
+<details>
+<summary>필요경비는 어떻게 넣나요?</summary>
+<p>실제 사업에 쓴 비용을 직접 입력하거나, 단순경비율 참고 모드에서 업종·연도에 맞는 경비율을 직접 넣어 계산할 수 있습니다. 기본값 30%는 예시를 위한 가정입니다.</p>
+</details>
+</section>
 
-  <section class="disclaimer" aria-label="면책 안내">
-    <p>본 계산 결과는 참고용이며 법적·세무 자문이 아닙니다. 입력값과 화면의 가정 조건, 법령 기준일(2026-12-25)에 따른 예상치로, 실제 금액·적용 여부는 개인 소득·공제 상황과 법령 개정에 따라 달라질 수 있습니다. 정확한 판단은 국세청(126) 또는 전문가에게 확인하세요. 입력값은 서버로 전송·저장되지 않습니다.</p>
-  </section>
+<nav class="box related" aria-labelledby="rel-title">
+<h2 id="rel-title">다른 무료 웹툴도 써 보세요</h2>
+<div class="rel-grid">
+<a class="rel-card" href="juhyu-compare.html" data-track="crosslink" data-from="tax33" data-to="juhyu">
+<span class="rel-tag">무료 · 1호</span>
+<strong>알바 주 15시간 주휴수당 비교</strong>
+<span class="rel-desc">주 14시간과 15시간, 월 수령액 차이 비교</span>
+</a>
+<a class="rel-card" href="point-checklist.html" data-track="crosslink" data-from="tax33" data-to="point">
+<span class="rel-tag">무료 · 3호</span>
+<strong>소멸예정 포인트·쿠폰 체크리스트</strong>
+<span class="rel-desc">만료일 D-day 자동 계산·소멸일 순 정리</span>
+</a>
+<a class="rel-card" href="prize-tax-guide.html" data-track="crosslink" data-from="tax33" data-to="prize">
+<span class="rel-tag">무료 · 4호</span>
+<strong>경품·체험단 제세공과금 계산기</strong>
+<span class="rel-desc">경품 22%, 대회 상금 4.4%, 원고료 8.8% 구분</span>
+</a>
+<a class="rel-card" href="seller-margin.html" data-track="crosslink" data-from="tax33" data-to="seller">
+<span class="rel-tag">무료 · 5호</span>
+<strong>온라인 셀러 마진 계산기</strong>
+<span class="rel-desc">플랫폼 수수료·배송비·광고비 반영 건당 순이익</span>
+</a>
+<a class="rel-card" href="templates.html#quote-invoice" data-track="crosslink" data-from="tax33" data-to="templates">
+<span class="rel-tag">무료 양식 · 배포소</span>
+<strong>견적서·거래명세서 엑셀 양식</strong>
+<span class="rel-desc">부가세 10%·원천징수 3.3% 자동 계산 · 인쇄 1장 무료</span>
+</a>
+</div>
+<p class="rel-note"><a href="index.html">← 초니치 무료 웹툴 전체 목록</a></p>
+</nav>
 
-  <footer class="site-foot">
-    <a href="index.html">← 초니치 도구 목록</a>
-    <span>법령 기준일 2026-12-25</span>
-  </footer>
+<section class="disclaimer" aria-label="면책 안내">
+<p>본 계산 결과는 참고용이며 법적·세무 자문이 아닙니다. 입력값과 화면의 가정 조건, 법령 기준일(2026-12-25)에 따른 예상치로, 실제 금액·적용 여부는 개인 소득·공제 상황과 법령 개정에 따라 달라질 수 있습니다. 정확한 판단은 국세청(126) 또는 전문가에게 확인하세요. 입력값은 서버로 전송·저장되지 않습니다.</p>
+</section>
+
+<footer class="site-foot">
+<a href="index.html">← 초니치 도구 목록</a>
+<span>법령 기준일 2026-12-25</span>
+</footer>
 </main>
 
 <script id="logic">
 /* 계산 규칙 상수 — 연 1회 갱신. withholding: 지급 시점별 원천징수율(소득세 + 그 10% 지방소득세)
-   2026년 지급분 3%+0.3% = 3.3% / 2027년 지급분 2%+0.2% = 2.2%(2027.1.1. 이후 지급, 소득세법 제129조①3·법률 제22151호). perMille = 천분율(33/22) */
+2026년 지급분 3%+0.3% = 3.3% / 2027년 지급분 2%+0.2% = 2.2%(2027.1.1. 이후 지급, 소득세법 제129조①3·법률 제22151호). perMille = 천분율(33/22) */
 var RULES = Object.freeze({
-  baseDate: '2026-12-25',
-  localPct: 10,             // 지방소득세 = 결정세액 × 10%
-  withholding: Object.freeze({
-    '2026': Object.freeze({ year: '2026', incomeTaxPct: 3, localTaxPct: 0.3, totalPct: 3.3, perMille: 33 }),
-    '2027': Object.freeze({ year: '2027', incomeTaxPct: 2, localTaxPct: 0.2, totalPct: 2.2, perMille: 22 })
-  }),
-  defaultYear: '2026',
-  incomeMin: 0, incomeMax: 1000000000,
-  creditMax: 1000000000,
-  /* 종합소득세율 8단계 (소득세법 제55조 · 국세청 안내 기준, 2027년 시행 법률 제22151호에서도 유지) */
-  brackets: Object.freeze([
-    { upTo: 14000000, ratePct: 6, deduction: 0 },
-    { upTo: 50000000, ratePct: 15, deduction: 1260000 },
-    { upTo: 88000000, ratePct: 24, deduction: 5760000 },
-    { upTo: 150000000, ratePct: 35, deduction: 15440000 },
-    { upTo: 300000000, ratePct: 38, deduction: 19940000 },
-    { upTo: 500000000, ratePct: 40, deduction: 25940000 },
-    { upTo: 1000000000, ratePct: 42, deduction: 35940000 },
-    { upTo: Infinity, ratePct: 45, deduction: 65940000 }
-  ]),
-  defaults: { income: '30000000', expense: '9000000', deduct: '1500000', credit: '0', useRate: false, rate: '30', payYear: '2026' }
+baseDate: '2026-12-25',
+localPct: 10,             // 지방소득세 = 결정세액 × 10%
+withholding: Object.freeze({
+'2026': Object.freeze({ year: '2026', incomeTaxPct: 3, localTaxPct: 0.3, totalPct: 3.3, perMille: 33 }),
+'2027': Object.freeze({ year: '2027', incomeTaxPct: 2, localTaxPct: 0.2, totalPct: 2.2, perMille: 22 })
+}),
+defaultYear: '2026',
+incomeMin: 0, incomeMax: 1000000000,
+creditMax: 1000000000,
+/* 종합소득세율 8단계 (소득세법 제55조 · 국세청 안내 기준, 2027년 시행 법률 제22151호에서도 유지) */
+brackets: Object.freeze([
+{ upTo: 14000000, ratePct: 6, deduction: 0 },
+{ upTo: 50000000, ratePct: 15, deduction: 1260000 },
+{ upTo: 88000000, ratePct: 24, deduction: 5760000 },
+{ upTo: 150000000, ratePct: 35, deduction: 15440000 },
+{ upTo: 300000000, ratePct: 38, deduction: 19940000 },
+{ upTo: 500000000, ratePct: 40, deduction: 25940000 },
+{ upTo: 1000000000, ratePct: 42, deduction: 35940000 },
+{ upTo: Infinity, ratePct: 45, deduction: 65940000 }
+]),
+defaults: { income: '30000000', expense: '9000000', deduct: '1500000', credit: '0', useRate: false, rate: '30', payYear: '2026' }
 });
 
 function withholdingFor(payYear) {
-  return (payYear === '2026' || payYear === '2027') ? RULES.withholding[payYear] : null;
+return (payYear === '2026' || payYear === '2027') ? RULES.withholding[payYear] : null;
 }
 
 function isBlank(v) {
-  return v === '' || v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
+return v === '' || v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
 }
 
 function parseNumber(v) {
-  if (typeof v === 'number') return isFinite(v) ? v : NaN;
-  if (isBlank(v)) return NaN;
-  var s = String(v).replace(/,/g, '').trim();
-  if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
-  return Number(s);
+if (typeof v === 'number') return isFinite(v) ? v : NaN;
+if (isBlank(v)) return NaN;
+var s = String(v).replace(/,/g, '').trim();
+if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+return Number(s);
 }
 
 function bracketFor(taxBase) {
-  for (var i = 0; i < RULES.brackets.length; i++) {
-    if (taxBase <= RULES.brackets[i].upTo) return RULES.brackets[i];
-  }
-  return RULES.brackets[RULES.brackets.length - 1];
+for (var i = 0; i < RULES.brackets.length; i++) {
+if (taxBase <= RULES.brackets[i].upTo) return RULES.brackets[i];
+}
+return RULES.brackets[RULES.brackets.length - 1];
 }
 
 /* 입력 검증: ok=false 이면 화면에서 결과를 숨기고 errors[0]을 안내 */
 function validate(raw) {
-  var errors = [];
-  var out = {};
+var errors = [];
+var out = {};
 
-  var income = parseNumber(raw.income);
-  if (!isFinite(income)) errors.push('연간(누적) 총수입을 숫자로 입력해 주세요.');
-  else if (income < RULES.incomeMin || income > RULES.incomeMax) errors.push('총수입은 0 ~ 1,000,000,000원 사이로 입력해 주세요.');
-  else out.income = Math.floor(income);
+var income = parseNumber(raw.income);
+if (!isFinite(income)) errors.push('연간(누적) 총수입을 숫자로 입력해 주세요.');
+else if (income < RULES.incomeMin || income > RULES.incomeMax) errors.push('총수입은 0 ~ 1,000,000,000원 사이로 입력해 주세요.');
+else out.income = Math.floor(income);
 
-  out.useRate = !!raw.useRate;
-  out.rate = null;
-  if (out.useRate) {
-    var rate = parseNumber(raw.rate);
-    if (!isFinite(rate)) errors.push('참고 경비율을 숫자로 입력해 주세요.');
-    else if (rate < 0 || rate > 100) errors.push('참고 경비율은 0 ~ 100% 사이로 입력해 주세요.');
-    else out.rate = rate;
-    if (out.income !== undefined && out.rate !== null) out.expense = Math.floor(out.income * out.rate / 100);
-  } else {
-    var expense = parseNumber(raw.expense);
-    if (!isFinite(expense)) errors.push('필요경비를 숫자로 입력해 주세요.');
-    else if (expense < 0) errors.push('필요경비는 0원 이상으로 입력해 주세요.');
-    else if (out.income !== undefined && expense > out.income) errors.push('필요경비는 총수입(' + out.income.toLocaleString('ko-KR') + '원)을 넘을 수 없어요.');
-    else out.expense = Math.floor(expense);
-  }
+out.useRate = !!raw.useRate;
+out.rate = null;
+if (out.useRate) {
+var rate = parseNumber(raw.rate);
+if (!isFinite(rate)) errors.push('참고 경비율을 숫자로 입력해 주세요.');
+else if (rate < 0 || rate > 100) errors.push('참고 경비율은 0 ~ 100% 사이로 입력해 주세요.');
+else out.rate = rate;
+if (out.income !== undefined && out.rate !== null) out.expense = Math.floor(out.income * out.rate / 100);
+} else {
+var expense = parseNumber(raw.expense);
+if (!isFinite(expense)) errors.push('필요경비를 숫자로 입력해 주세요.');
+else if (expense < 0) errors.push('필요경비는 0원 이상으로 입력해 주세요.');
+else if (out.income !== undefined && expense > out.income) errors.push('필요경비는 총수입(' + out.income.toLocaleString('ko-KR') + '원)을 넘을 수 없어요.');
+else out.expense = Math.floor(expense);
+}
 
-  var incomeAmount = (out.income !== undefined && out.expense !== undefined) ? out.income - out.expense : undefined;
+var incomeAmount = (out.income !== undefined && out.expense !== undefined) ? out.income - out.expense : undefined;
 
-  var deduct = parseNumber(raw.deduct);
-  if (!isFinite(deduct)) errors.push('소득공제 합계를 숫자로 입력해 주세요.');
-  else if (deduct < 0) errors.push('소득공제 합계는 0원 이상으로 입력해 주세요.');
-  else if (incomeAmount !== undefined && deduct > incomeAmount) errors.push('소득공제 합계는 소득금액(' + incomeAmount.toLocaleString('ko-KR') + '원)을 넘을 수 없어요.');
-  else out.deduct = Math.floor(deduct);
+var deduct = parseNumber(raw.deduct);
+if (!isFinite(deduct)) errors.push('소득공제 합계를 숫자로 입력해 주세요.');
+else if (deduct < 0) errors.push('소득공제 합계는 0원 이상으로 입력해 주세요.');
+else if (incomeAmount !== undefined && deduct > incomeAmount) errors.push('소득공제 합계는 소득금액(' + incomeAmount.toLocaleString('ko-KR') + '원)을 넘을 수 없어요.');
+else out.deduct = Math.floor(deduct);
 
-  var credit = parseNumber(raw.credit);
-  if (!isFinite(credit)) errors.push('세액공제 합계를 숫자로 입력해 주세요.');
-  else if (credit < 0 || credit > RULES.creditMax) errors.push('세액공제 합계는 0 ~ 1,000,000,000원 사이로 입력해 주세요.');
-  else out.credit = Math.floor(credit);
+var credit = parseNumber(raw.credit);
+if (!isFinite(credit)) errors.push('세액공제 합계를 숫자로 입력해 주세요.');
+else if (credit < 0 || credit > RULES.creditMax) errors.push('세액공제 합계는 0 ~ 1,000,000,000원 사이로 입력해 주세요.');
+else out.credit = Math.floor(credit);
 
-  /* 지급 기준: 비어 있으면 기본값(2026년 지급분), '2026'·'2027' 외에는 오류 */
-  var py = (raw.payYear === undefined || raw.payYear === null || raw.payYear === '') ? RULES.defaultYear : String(raw.payYear);
-  if (!withholdingFor(py)) errors.push('지급 기준은 2026년 또는 2027년 지급분 중에서 골라 주세요.');
-  else out.payYear = py;
+/* 지급 기준: 비어 있으면 기본값(2026년 지급분), '2026'·'2027' 외에는 오류 */
+var py = (raw.payYear === undefined || raw.payYear === null || raw.payYear === '') ? RULES.defaultYear : String(raw.payYear);
+if (!withholdingFor(py)) errors.push('지급 기준은 2026년 또는 2027년 지급분 중에서 골라 주세요.');
+else out.payYear = py;
 
-  return { ok: errors.length === 0, errors: errors, value: out };
+return { ok: errors.length === 0, errors: errors, value: out };
 }
 
 /* 계산
-   소득금액 = 총수입 − 필요경비
-   과세표준 = max(0, 소득금액 − 소득공제)
-   산출세액 = max(0, 과세표준 × 세율 − 누진공제)   ← 원 미만 절사
-   결정세액 = max(0, 산출세액 − 세액공제)
-   지방소득세 = 결정세액 × 10%                    ← 원 미만 절사
-   기납부세액 = 총수입 × 원천징수율(2026년 지급분 3.3% / 2027년 지급분 2.2%) ← 원 미만 절사
-   실수령액 = 총수입 − 기납부세액
-   차액 = (결정세액 + 지방소득세) − 기납부세액      (양수: 추가납부 / 음수: 환급)
-   ※ 원천징수율이 내려가도 최종 결정세액은 그대로이고 기납부세액만 달라집니다. */
+소득금액 = 총수입 − 필요경비
+과세표준 = max(0, 소득금액 − 소득공제)
+산출세액 = max(0, 과세표준 × 세율 − 누진공제)   ← 원 미만 절사
+결정세액 = max(0, 산출세액 − 세액공제)
+지방소득세 = 결정세액 × 10%                    ← 원 미만 절사
+기납부세액 = 총수입 × 원천징수율(2026년 지급분 3.3% / 2027년 지급분 2.2%) ← 원 미만 절사
+실수령액 = 총수입 − 기납부세액
+차액 = (결정세액 + 지방소득세) − 기납부세액      (양수: 추가납부 / 음수: 환급)
+※ 원천징수율이 내려가도 최종 결정세액은 그대로이고 기납부세액만 달라집니다. */
 function calculate(raw) {
-  var v = validate(raw);
-  if (!v.ok) return { ok: false, errors: v.errors, value: v.value, result: null };
+var v = validate(raw);
+if (!v.ok) return { ok: false, errors: v.errors, value: v.value, result: null };
 
-  var income = v.value.income;
-  var expense = v.value.expense;
-  var deduct = v.value.deduct;
-  var credit = v.value.credit;
-  var w = withholdingFor(v.value.payYear);
+var income = v.value.income;
+var expense = v.value.expense;
+var deduct = v.value.deduct;
+var credit = v.value.credit;
+var w = withholdingFor(v.value.payYear);
 
-  var incomeAmount = income - expense;
-  var taxBase = Math.max(0, incomeAmount - deduct);
-  var b = bracketFor(taxBase);
-  var gross = Math.max(0, Math.floor(taxBase * b.ratePct / 100 - b.deduction));
-  var creditApplied = Math.min(gross, credit);
-  var determined = gross - creditApplied;
-  var local = Math.floor(determined * RULES.localPct / 100);
-  var totalTax = determined + local;
-  var prepaid = Math.floor(income * w.perMille / 1000);   /* 원천징수 합계 정수 연산 (3.3% → 33/1000, 2.2% → 22/1000) */
-  var net = income - prepaid;                             /* 연간 실수령액 */
-  var diff = totalTax - prepaid;
-  var verdict = diff > 0 ? 'pay' : (diff < 0 ? 'refund' : 'even');
+var incomeAmount = income - expense;
+var taxBase = Math.max(0, incomeAmount - deduct);
+var b = bracketFor(taxBase);
+var gross = Math.max(0, Math.floor(taxBase * b.ratePct / 100 - b.deduction));
+var creditApplied = Math.min(gross, credit);
+var determined = gross - creditApplied;
+var local = Math.floor(determined * RULES.localPct / 100);
+var totalTax = determined + local;
+var prepaid = Math.floor(income * w.perMille / 1000);   /* 원천징수 합계 정수 연산 (3.3% → 33/1000, 2.2% → 22/1000) */
+var net = income - prepaid;                             /* 연간 실수령액 */
+var diff = totalTax - prepaid;
+var verdict = diff > 0 ? 'pay' : (diff < 0 ? 'refund' : 'even');
 
-  return {
-    ok: true, errors: [], value: v.value,
-    result: {
-      payYear: w.year, withholdingPct: w.totalPct, incomeTaxPct: w.incomeTaxPct, localTaxPct: w.localTaxPct,
-      income: income, expense: expense, incomeAmount: incomeAmount, deduct: deduct,
-      taxBase: taxBase, ratePct: b.ratePct, deduction: b.deduction,
-      gross: gross, creditApplied: creditApplied, determined: determined,
-      local: local, totalTax: totalTax, prepaid: prepaid, net: net, diff: diff, verdict: verdict
-    }
-  };
+return {
+ok: true, errors: [], value: v.value,
+result: {
+payYear: w.year, withholdingPct: w.totalPct, incomeTaxPct: w.incomeTaxPct, localTaxPct: w.localTaxPct,
+income: income, expense: expense, incomeAmount: incomeAmount, deduct: deduct,
+taxBase: taxBase, ratePct: b.ratePct, deduction: b.deduction,
+gross: gross, creditApplied: creditApplied, determined: determined,
+local: local, totalTax: totalTax, prepaid: prepaid, net: net, diff: diff, verdict: verdict
+}
+};
 }
 </script>
 
 <script id="ui">
 (function () {
-  'use strict';
-  function $(id) { return document.getElementById(id); }
-  function set(id, v) { $(id).textContent = v; }
-  function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
-  function won(n) { return fmt(n) + '원'; }
-  function signed(n) { return (n > 0 ? '+' : (n < 0 ? '−' : '')) + fmt(Math.abs(n)) + '원'; }
-  function verdictText(R) {
-    return R.verdict === 'pay' ? '추가납부 ' + won(R.diff) : R.verdict === 'refund' ? '환급 ' + won(-R.diff) : '차이 없음';
-  }
-  function withYear(v, y) {
-    return { income: v.income, expense: v.expense, deduct: v.deduct, credit: v.credit, useRate: v.useRate, rate: v.rate, payYear: y };
-  }
+'use strict';
+function $(id) { return document.getElementById(id); }
+function set(id, v) { $(id).textContent = v; }
+function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+function won(n) { return fmt(n) + '원'; }
+function signed(n) { return (n > 0 ? '+' : (n < 0 ? '−' : '')) + fmt(Math.abs(n)) + '원'; }
+function verdictText(R) {
+return R.verdict === 'pay' ? '추가납부 ' + won(R.diff) : R.verdict === 'refund' ? '환급 ' + won(-R.diff) : '차이 없음';
+}
+function withYear(v, y) {
+return { income: v.income, expense: v.expense, deduct: v.deduct, credit: v.credit, useRate: v.useRate, rate: v.rate, payYear: y };
+}
 
-  var ids = ['income', 'expense', 'deduct', 'credit', 'useRate', 'rate', 'pay2026', 'pay2027'];
+var ids = ['income', 'expense', 'deduct', 'credit', 'useRate', 'rate', 'pay2026', 'pay2027'];
 
-  function readRaw() {
-    return { income: $('income').value, expense: $('expense').value, deduct: $('deduct').value, credit: $('credit').value,
-      useRate: $('useRate').checked, rate: $('rate').value, payYear: $('pay2027').checked ? '2027' : '2026' };
-  }
+function readRaw() {
+return { income: $('income').value, expense: $('expense').value, deduct: $('deduct').value, credit: $('credit').value,
+useRate: $('useRate').checked, rate: $('rate').value, payYear: $('pay2027').checked ? '2027' : '2026' };
+}
 
-  function update() {
-    var raw = readRaw();
-    $('rate-panel').hidden = !raw.useRate;
-    $('expense').readOnly = !!raw.useRate;
-    if (raw.useRate) {   // 경비율 참고 모드: 필요경비 = 총수입 × 경비율 (원 미만 절사)
-      var inc = parseNumber(raw.income), r = parseNumber(raw.rate);
-      if (isFinite(inc) && isFinite(r) && inc >= 0 && r >= 0 && r <= 100) {
-        $('expense').value = String(Math.floor(inc * r / 100));
-        raw.expense = $('expense').value;
-      }
-    }
+function update() {
+var raw = readRaw();
+$('rate-panel').hidden = !raw.useRate;
+$('expense').readOnly = !!raw.useRate;
+if (raw.useRate) {   // 경비율 참고 모드: 필요경비 = 총수입 × 경비율 (원 미만 절사)
+var inc = parseNumber(raw.income), r = parseNumber(raw.rate);
+if (isFinite(inc) && isFinite(r) && inc >= 0 && r >= 0 && r <= 100) {
+$('expense').value = String(Math.floor(inc * r / 100));
+raw.expense = $('expense').value;
+}
+}
 
-    var res = calculate(raw), errBox = $('form-error');
-    if (!res.ok) {
-      $('result').hidden = true; $('compare-2027').hidden = true; errBox.hidden = false;
-      errBox.textContent = res.errors[0] + (res.errors.length > 1 ? ' (외 ' + (res.errors.length - 1) + '건)' : '');
-      return;
-    }
-    errBox.hidden = true; $('result').hidden = false; $('compare-2027').hidden = false;
+var res = calculate(raw), errBox = $('form-error');
+if (!res.ok) {
+$('result').hidden = true; $('compare-2027').hidden = true; errBox.hidden = false;
+errBox.textContent = res.errors[0] + (res.errors.length > 1 ? ' (외 ' + (res.errors.length - 1) + '건)' : '');
+return;
+}
+errBox.hidden = true; $('result').hidden = false; $('compare-2027').hidden = false;
 
-    var R = res.result, wp = R.withholdingPct + '%';
-    var badge = $('verdict-badge'), amount = $('diff-amount'), label = $('diff-label');
-    if (R.verdict === 'pay') {
-      badge.textContent = '추가납부 예상'; badge.className = 'badge pay'; label.textContent = '추가납부 예상액'; amount.className = 'pay'; amount.textContent = won(R.diff);
-      set('diff-note', '총 결정세액(국세+지방세) ' + won(R.totalTax) + '이 기납부세액(' + wp + ') ' + won(R.prepaid) + '보다 ' + won(R.diff) + ' 많아, 신고 후 약 ' + won(R.diff) + '을 더 낼 수 있어요.');
-    } else if (R.verdict === 'refund') {
-      badge.textContent = '환급 예상'; badge.className = 'badge ok'; label.textContent = '환급 예상액'; amount.className = 'refund'; amount.textContent = won(-R.diff);
-      set('diff-note', '총 결정세액(국세+지방세) ' + won(R.totalTax) + '이 기납부세액(' + wp + ') ' + won(R.prepaid) + '보다 ' + won(-R.diff) + ' 적어, 신고 후 약 ' + won(-R.diff) + '을 돌려받을 수 있어요(환급 예상).');
-    } else {
-      badge.textContent = '차이 없음'; badge.className = 'badge even'; label.textContent = '예상 차액'; amount.className = 'even'; amount.textContent = '0원';
-      set('diff-note', '총 결정세액(국세+지방세) ' + won(R.totalTax) + '과 기납부세액(' + wp + ') ' + won(R.prepaid) + '이 같아 예상 차액이 없어요.');
-    }
+var R = res.result, wp = R.withholdingPct + '%';
+var badge = $('verdict-badge'), amount = $('diff-amount'), label = $('diff-label');
+if (R.verdict === 'pay') {
+badge.textContent = '추가납부 예상'; badge.className = 'badge pay'; label.textContent = '추가납부 예상액'; amount.className = 'pay'; amount.textContent = won(R.diff);
+set('diff-note', '총 결정세액(국세+지방세) ' + won(R.totalTax) + '이 기납부세액(' + wp + ') ' + won(R.prepaid) + '보다 ' + won(R.diff) + ' 많아, 신고 후 약 ' + won(R.diff) + '을 더 낼 수 있어요.');
+} else if (R.verdict === 'refund') {
+badge.textContent = '환급 예상'; badge.className = 'badge ok'; label.textContent = '환급 예상액'; amount.className = 'refund'; amount.textContent = won(-R.diff);
+set('diff-note', '총 결정세액(국세+지방세) ' + won(R.totalTax) + '이 기납부세액(' + wp + ') ' + won(R.prepaid) + '보다 ' + won(-R.diff) + ' 적어, 신고 후 약 ' + won(-R.diff) + '을 돌려받을 수 있어요(환급 예상).');
+} else {
+badge.textContent = '차이 없음'; badge.className = 'badge even'; label.textContent = '예상 차액'; amount.className = 'even'; amount.textContent = '0원';
+set('diff-note', '총 결정세액(국세+지방세) ' + won(R.totalTax) + '과 기납부세액(' + wp + ') ' + won(R.prepaid) + '이 같아 예상 차액이 없어요.');
+}
 
-    set('mode-badge', R.payYear + '년 지급분 · ' + wp + ' 원천징수 기준');
-    set('r-income', won(R.income)); set('r-expense', won(R.expense)); set('r-income2', won(R.incomeAmount)); set('r-deduct', won(R.deduct));
-    set('r-taxbase', won(R.taxBase)); set('r-rate', R.ratePct + '% · ' + won(R.deduction)); set('r-gross', won(R.gross));
-    set('r-credit', won(R.creditApplied)); set('r-determined', won(R.determined)); set('r-local', won(R.local));
-    set('r-total', won(R.totalTax)); set('r-prepaid-th', '− 기납부세액 (수입 × ' + wp + ')'); set('r-prepaid', won(R.prepaid));
-    set('r-net', won(R.net)); set('r-diff', verdictText(R));
-    set('chip-withholding', wp + ' = 소득세 ' + R.incomeTaxPct + '% + 지방소득세 ' + R.localTaxPct + '%');
-    set('income-label', '연간(누적) ' + wp + ' 대상 총수입 (원)');
-    set('income-hint', R.payYear + '년 지급분으로 ' + wp + '를 뗀 수입의 지급 전 금액 합계 (여러 거래처 합산)');
-    set('as-year', R.payYear + '년 지급분 · ' + wp + ' (소득세 ' + R.incomeTaxPct + '% + 지방세 ' + R.localTaxPct + '%)');
-    set('as-income-label', '총수입 (' + wp + ' 대상)');
-    set('as-formula-prepay', '기납부세액 = 총수입 × ' + wp + ' → 원 미만 절사 · 실수령액 = 총수입 − 기납부세액');
-    set('as-income', won(R.income));
-    set('as-expense', res.value.useRate ? won(R.expense) + ' (총수입 × ' + res.value.rate + '%)' : won(R.expense) + ' (직접 입력)');
-    set('as-income2', won(R.incomeAmount)); set('as-deduct', won(R.deduct)); set('as-credit', won(R.creditApplied));
-    set('as-taxbase', won(R.taxBase)); set('as-bracket', R.ratePct + '% · ' + won(R.deduction));
+set('mode-badge', R.payYear + '년 지급분 · ' + wp + ' 원천징수 기준');
+set('r-income', won(R.income)); set('r-expense', won(R.expense)); set('r-income2', won(R.incomeAmount)); set('r-deduct', won(R.deduct));
+set('r-taxbase', won(R.taxBase)); set('r-rate', R.ratePct + '% · ' + won(R.deduction)); set('r-gross', won(R.gross));
+set('r-credit', won(R.creditApplied)); set('r-determined', won(R.determined)); set('r-local', won(R.local));
+set('r-total', won(R.totalTax)); set('r-prepaid-th', '− 기납부세액 (수입 × ' + wp + ')'); set('r-prepaid', won(R.prepaid));
+set('r-net', won(R.net)); set('r-diff', verdictText(R));
+set('chip-withholding', wp + ' = 소득세 ' + R.incomeTaxPct + '% + 지방소득세 ' + R.localTaxPct + '%');
+set('income-label', '연간(누적) ' + wp + ' 대상 총수입 (원)');
+set('income-hint', R.payYear + '년 지급분으로 ' + wp + '를 뗀 수입의 지급 전 금액 합계 (여러 거래처 합산)');
+set('as-year', R.payYear + '년 지급분 · ' + wp + ' (소득세 ' + R.incomeTaxPct + '% + 지방세 ' + R.localTaxPct + '%)');
+set('as-income-label', '총수입 (' + wp + ' 대상)');
+set('as-formula-prepay', '기납부세액 = 총수입 × ' + wp + ' → 원 미만 절사 · 실수령액 = 총수입 − 기납부세액');
+set('as-income', won(R.income));
+set('as-expense', res.value.useRate ? won(R.expense) + ' (총수입 × ' + res.value.rate + '%)' : won(R.expense) + ' (직접 입력)');
+set('as-income2', won(R.incomeAmount)); set('as-deduct', won(R.deduct)); set('as-credit', won(R.creditApplied));
+set('as-taxbase', won(R.taxBase)); set('as-bracket', R.ratePct + '% · ' + won(R.deduction));
 
-    // 2026년 지급분(3.3%) vs 2027년 지급분(2.2%): 같은 입력·같은 최종 세액, 기납부세액만 다름
-    var r26 = calculate(withYear(res.value, '2026')), r27 = calculate(withYear(res.value, '2027'));
-    if (r26.ok && r27.ok) {
-      var A = r26.result, B = r27.result, saved = A.prepaid - B.prepaid, swing = B.diff - A.diff;
-      set('cmp-prepaid-26', won(A.prepaid)); set('cmp-prepaid-27', won(B.prepaid)); set('cmp-prepaid-diff', signed(-saved));
-      set('cmp-net-26', won(A.net)); set('cmp-net-27', won(B.net)); set('cmp-net-diff', signed(B.net - A.net));
-      set('cmp-diff-26', verdictText(A)); set('cmp-diff-27', verdictText(B)); set('cmp-diff-diff', signed(swing));
-      if (saved === 0) {
-        set('cmp-note', '총수입이 0원이면 3.3%와 2.2%의 원천징수 차이도 없습니다.');
-      } else {
-        set('cmp-note', '최종 결정세액은 두 경우 모두 ' + won(A.totalTax) + '으로 같습니다. 2.2%는 미리 떼는 세금이 ' + won(saved) + ' 줄어드는 것이라 연간 실수령액은 그만큼 늘고, 5월 신고에서는 ' + (swing >= 0 ? '추가납부가 ' + won(swing) + ' 늘거나 환급이 그만큼 줄어듭니다.' : '추가납부가 ' + won(-swing) + ' 줄거나 환급이 그만큼 늘어납니다.'));
-      }
-    }
-  }
+// 2026년 지급분(3.3%) vs 2027년 지급분(2.2%): 같은 입력·같은 최종 세액, 기납부세액만 다름
+var r26 = calculate(withYear(res.value, '2026')), r27 = calculate(withYear(res.value, '2027'));
+if (r26.ok && r27.ok) {
+var A = r26.result, B = r27.result, saved = A.prepaid - B.prepaid, swing = B.diff - A.diff;
+set('cmp-prepaid-26', won(A.prepaid)); set('cmp-prepaid-27', won(B.prepaid)); set('cmp-prepaid-diff', signed(-saved));
+set('cmp-net-26', won(A.net)); set('cmp-net-27', won(B.net)); set('cmp-net-diff', signed(B.net - A.net));
+set('cmp-diff-26', verdictText(A)); set('cmp-diff-27', verdictText(B)); set('cmp-diff-diff', signed(swing));
+if (saved === 0) {
+set('cmp-note', '총수입이 0원이면 3.3%와 2.2%의 원천징수 차이도 없습니다.');
+} else {
+set('cmp-note', '최종 결정세액은 두 경우 모두 ' + won(A.totalTax) + '으로 같습니다. 2.2%는 미리 떼는 세금이 ' + won(saved) + ' 줄어드는 것이라 연간 실수령액은 그만큼 늘고, 5월 신고에서는 ' + (swing >= 0 ? '추가납부가 ' + won(swing) + ' 늘거나 환급이 그만큼 줄어듭니다.' : '추가납부가 ' + won(-swing) + ' 줄거나 환급이 그만큼 늘어납니다.'));
+}
+}
+}
 
-  function applyDefaults() {
-    var d = RULES.defaults;
-    $('income').value = d.income; $('expense').value = d.expense; $('deduct').value = d.deduct; $('credit').value = d.credit;
-    $('useRate').checked = d.useRate; $('rate').value = d.rate;
-    $('pay2026').checked = d.payYear !== '2027'; $('pay2027').checked = d.payYear === '2027';
-    $('rate-panel').hidden = !d.useRate; $('expense').readOnly = !!d.useRate;
-    update();
-  }
+function applyDefaults() {
+var d = RULES.defaults;
+$('income').value = d.income; $('expense').value = d.expense; $('deduct').value = d.deduct; $('credit').value = d.credit;
+$('useRate').checked = d.useRate; $('rate').value = d.rate;
+$('pay2026').checked = d.payYear !== '2027'; $('pay2027').checked = d.payYear === '2027';
+$('rate-panel').hidden = !d.useRate; $('expense').readOnly = !!d.useRate;
+update();
+}
 
-  $('reset').addEventListener('click', applyDefaults);
-  $('jump-2027').addEventListener('click', function () {
-    $('pay2026').checked = false; $('pay2027').checked = true; update();
-    var t = $('input-title');
-    if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+$('reset').addEventListener('click', applyDefaults);
+$('jump-2027').addEventListener('click', function () {
+$('pay2026').checked = false; $('pay2027').checked = true; update();
+var t = $('input-title');
+if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
-  ids.forEach(function (id) {
-    var el = $(id);
-    el.addEventListener('input', update);
-    el.addEventListener('change', update);
-  });
+ids.forEach(function (id) {
+var el = $(id);
+el.addEventListener('input', update);
+el.addEventListener('change', update);
+});
 
-  update();
+update();
 })();
 </script>
 <script id="cta-track">
 /* CTA 노출 GA4: CTA가 30% 보이면 view_promotion 1회. 클릭은 chonichi-track.js가 chonichi_click으로 보냄. */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  var cta = document.getElementById('cta');
-  if (!cta || typeof window.IntersectionObserver !== 'function') return;
-  var sent = false;
-  function fire() {
-    if (sent) return;
-    sent = true;
-    if (typeof window.gtag === 'function') window.gtag('event', 'view_promotion', { promotion_id: 'template-a', promotion_name: '프리랜서 머니로그 엑셀', creative_slot: 'tax33_cta', source: 'tax33_2027' });
-  }
-  var io = new IntersectionObserver(function (entries) {
-    for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { fire(); io.disconnect(); break; }
-  }, { threshold: 0.3 });
-  io.observe(cta);
+  var ctas = [document.getElementById('result-cta'), document.getElementById('cta')].filter(function (x) { return !!x; });
+  if (!ctas.length || typeof window.IntersectionObserver !== 'function') return;
+var sent = false;
+function fire() {
+if (sent) return;
+sent = true;
+if (typeof window.gtag === 'function') window.gtag('event', 'view_promotion', { promotion_id: 'template-a', promotion_name: '프리랜서 머니로그 엑셀', creative_slot: 'tax33_cta', source: 'tax33_2027' });
+}
+var io = new IntersectionObserver(function (entries) {
+for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { fire(); io.disconnect(); break; }
+}, { threshold: 0.3 });
+  for (var j = 0; j < ctas.length; j++) io.observe(ctas[j]);
 })();
 </script>
 <script type="application/ld+json">
